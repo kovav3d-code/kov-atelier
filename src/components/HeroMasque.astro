@@ -2,28 +2,36 @@
 // Hero de l'accueil : carte sombre, grand titre sur deux lignes (fine puis grasse), le masque sculpté de l'atelier
 // et un texte court + devis. Sous la fumée, une deuxième structure : « Ce que fait l'atelier » avec, à gauche, une tête
 // encapuchonnée (rendu 3D) sur laquelle le masque vient se poser.
-// Animation « premium » (brief validé par Valéry) : une scène fixe et sombre au milieu de l'écran où la tête et le masque
-// restent ensemble. Au défilement (environ 4 hauteurs d'écran) : gros plan du masque qui tourne lentement, recul de la
-// caméra à travers la fumée pendant que la tête apparaît, descente à droite de la tête et boucle lente, approche en arc
-// jusqu'en face du visage, temps d'arrêt, pose en deux temps, puis un reflet de lumière balaie le masque. La scène se
-// décolle exactement sur la place de la tête et la page reprend.
+// Animation (version B validée par Valéry) : une scène fixe et sombre au milieu de l'écran où la tête et le masque restent
+// ensemble, sur environ 2 hauteurs d'écran de défilement. Le masque naît en maillage 3D (fil de fer), la caméra recule
+// pendant que la tête apparaît, il s'imprime couche par couche à droite de la tête (ligne de dépôt lumineuse, stries),
+// est fini (stries effacées, résine blanche), vient en face du visage, marque un temps et se pose ; un reflet le balaie.
+// Trois courts textes accompagnent les étapes (conception, impression, ajustage). La scène se décolle exactement sur la
+// place de la tête et la page reprend.
 // Fluidité : la scène est collante (position: sticky, gérée par le navigateur) ; la progression suit le doigt avec un
-// léger amorti ; 180 images avec fondu entre deux images voisines ; images décodées en arrière-plan autour de la
-// position courante (createImageBitmap) ; chaque image n'est que la vignette utile (vignettes.json donne sa place).
+// léger amorti ; 120 images avec fondu entre deux images voisines ; images décodées en arrière-plan autour de la
+// position courante (createImageBitmap) ; chaque image n'est que la vignette utile (vignettes.json donne sa place ;
+// les vignettes de la phase fil de fer sont stockées à 75 % et agrandies au dessin).
 // Animations réduites : la tête masquée, sans mouvement. Position du masque : réglée par Valéry dans Nomad.
 import fs from 'node:fs';
 import path from 'node:path';
-const DOSSIER = '/accueil/pose-v6/';      // changer le nom du dossier à chaque nouvelle version (cache des navigateurs)
-const N = 180;
+const DOSSIER = '/accueil/pose-v8/';      // changer le nom du dossier à chaque nouvelle version (cache des navigateurs)
+const N = 120;
 // Deux séquences : « grand » (ordinateur, tablette) et « petit » (téléphone, trajet plus serré pour rester dans l'écran).
 // Pour chacune : taille de la tête, place de la tête dans le cadre du masque (gauche, haut, largeur, hauteur en fractions)
 // et centre du masque sur la 1re image.
-const G = { tete: [800, 994], cadre: [0, 0.0945, 0.548, 0.8725], m0: [0.3134, 0.4741] };
-const P = { tete: [540, 669], cadre: [0, 0.0962, 0.8003, 0.9038], m0: [0.457, 0.4919] };
+const G = { tete: [800, 994], cadre: [0, 0.091, 0.5974, 0.909], m0: [0.3338, 0.4904] };
+const P = { tete: [540, 669], cadre: [0, 0.0962, 0.7617, 0.9038], m0: [0.4252, 0.4939] };
 const [L, H] = G.tete;
 // Volutes de fumée : [gauche %, haut %, taille relative]
 const FUMEE = [[-12, 30, 1.1], [2, 52, .8], [10, 18, 1.4], [22, 44, .9], [30, 24, 1.2], [40, 55, .75], [48, 30, 1.35], [58, 46, .9], [64, 16, 1.1], [72, 50, 1.25], [80, 28, .85], [88, 46, 1.3], [94, 20, .9], [-4, 62, 1]];
 const actif = fs.existsSync(path.join(process.cwd(), 'public', DOSSIER, 'grand', 'm000.webp')) && fs.existsSync(path.join(process.cwd(), 'public', DOSSIER, 'grand', 'tete.webp'));
+// Textes qui accompagnent les étapes de l'animation (de / a : moment d'apparition et de disparition, de 0 à 1)
+const RECITS = [
+  { de: 0.12, a: 0.3, sur: 'Conception', titre: 'Modélisée sur mesure', texte: 'D’une idée, d’une photo ou d’une pièce cassée, l’atelier construit le modèle 3D.' },
+  { de: 0.32, a: 0.58, sur: 'Impression', titre: 'Imprimée couche après couche', texte: 'Résine pour le détail, filament pour la résistance.' },
+  { de: 0.62, a: 0.82, sur: 'Ajustage', titre: 'Ajustée à son support', texte: 'Les cotes sont relevées sur l’original et le modèle vous est montré avant fabrication.' },
+];
 const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${DOSSIER}grand/${nom}.webp` });
 ---
 <section class="hm" aria-labelledby="hm-titre">
@@ -59,6 +67,21 @@ const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${
       <a class="hm-lien" href="/services">Voir les services <span aria-hidden="true">›</span></a>
     </div>
   </div>
+  {actif && (
+    <div class="hm-recits-piste">
+      <div class="hm-recits">
+        <div class="hm-recits-boite">
+          {RECITS.map((r) => (
+            <div class="hm-recit" data-de={r.de} data-a={r.a}>
+              <p class="hm-recit-sur">{r.sur}</p>
+              <p class="hm-recit-titre">{r.titre}</p>
+              <p class="hm-recit-texte">{r.texte}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )}
   {actif && (
     <div class="hm-piste" aria-hidden="true">
       <div class="hm-scene" data-dossier={DOSSIER} data-n={N} data-cadre={G.cadre.join(',')} data-m0={G.m0.join(',')} data-cadre-p={P.cadre.join(',')} data-m0-p={P.m0.join(',')}>
@@ -105,6 +128,8 @@ const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${
     }
     function proche(i) { for (var d = 0; d < 24; d++) { if (src[i - d]) return i - d; if (src[i + d]) return i + d; } return -1; }
     var dessine = -1;
+    // une vignette peut être stockée réduite (phase fil de fer) : elle est dessinée à la taille de sa place dans le cadre
+    function poser(i) { var v = V[i]; cx.drawImage(src[i], v[0], v[1], v[2] - v[0], v[3] - v[1]); }
     function dessiner(f, force) {
       if (!V || (!force && Math.abs(f - dessine) < 0.02)) return;
       var i0 = Math.floor(f), i1 = Math.min(n - 1, i0 + 1), a = f - i0;
@@ -112,14 +137,16 @@ const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${
       cx.clearRect(0, 0, cv.width, cv.height);
       if (src[i0] && src[i1] && a > 0.02 && i1 !== i0) {
         // fondu entre deux images voisines (addition exacte des deux, pondérées)
-        cx.globalAlpha = 1 - a; cx.drawImage(src[i0], V[i0][0], V[i0][1]);
-        cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = a; cx.drawImage(src[i1], V[i1][0], V[i1][1]);
+        cx.globalAlpha = 1 - a; poser(i0);
+        cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = a; poser(i1);
         cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1;
-      } else cx.drawImage(src[j0], V[j0][0], V[j0][1]);
+      } else poser(j0);
       dessine = src[i0] ? f : -1;
     }
     fetch(dos + 'vignettes.json').then(function (r) { return r.json(); }).then(function (j) {
       V = j.v; cv.width = j.canvas[0]; cv.height = j.canvas[1];
+      for (var k = Math.round(n * 0.1); k < Math.round(n * 0.9); k++) XM = Math.max(XM, V[k][2] / j.canvas[0]);
+      placerRecits();
       charger(0, function () { remesurer(); hero.classList.add('hm-pret'); });
       function lereste() {
         var ordre = [], vu = {};
@@ -133,9 +160,23 @@ const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${
     // ---- Géométrie : la scène (tête + masque) a la taille du cadre ; elle part du hero et se décolle sur la place ----
     var DEB = 0, FIN = 1, DX = 0, S0 = 1, largeur = innerWidth;
     function mesurer() {
-      // défilement de la scène : environ 4 hauteurs d'écran (espace .hm-ralenti ajouté avant la tête)
+      // défilement de la scène : environ 2 hauteurs d'écran (espace .hm-ralenti ajouté avant la tête)
       ral.style.height = '0px'; mesurer2(); var D0 = FIN - DEB;
-      ral.style.height = Math.max(0, Math.round(4 * innerHeight - D0)) + 'px'; mesurer2();
+      ral.style.height = Math.max(0, Math.round(2 * innerHeight - D0)) + 'px'; mesurer2();
+      placerRecits();
+    }
+    // Textes des étapes : à droite de la scène s'il reste assez de place à côté du masque, sinon en bas de l'écran
+    var recitsPiste = hero.querySelector('.hm-recits-piste'), boite = hero.querySelector('.hm-recits-boite'), recits = [].slice.call(hero.querySelectorAll('.hm-recit'));
+    var XM = 0, TCOL = 0;   // bord droit le plus à droite du masque pendant l'animation (fraction de la largeur du cadre)
+    function placerRecits() {
+      if (!recitsPiste) return;
+      // la piste des textes commence plus haut de la hauteur de collage : les textes se figent en même temps que la scène
+      recitsPiste.style.top = (parseFloat(piste.style.top) - TCOL) + 'px'; recitsPiste.style.height = (parseFloat(piste.style.height) + TCOL) + 'px';
+      var Wc = parseFloat(sc.style.width) || 0, droite = parseFloat(piste.style.left) + XM * Wc + 28;
+      var libre = document.documentElement.clientWidth - droite - 24;
+      var aDroite = libre >= 260 && XM > 0;
+      boite.classList.toggle('hm-recits--droite', aDroite);
+      boite.style.left = aDroite ? droite + 'px' : ''; boite.style.width = aDroite ? Math.min(libre, 420) + 'px' : '';
     }
     function mesurer2() {
       var h = hero.getBoundingClientRect(), c = cale.getBoundingClientRect(), t = place.getBoundingClientRect();
@@ -149,7 +190,7 @@ const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${
       sc.style.setProperty('--my', (M0[1] * Hc) + 'px');
       sc.style.transformOrigin = (M0[0] * Wc) + 'px ' + (M0[1] * Hc) + 'px';
       DX = (c.left + c.width / 2) - (h.left + gauche + M0[0] * Wc); S0 = c.width / Math.max(1, t.width);
-      var T = parseFloat(getComputedStyle(sc).top) || innerHeight / 2 - M0[1] * Hc;
+      var T = parseFloat(getComputedStyle(sc).top) || innerHeight / 2 - M0[1] * Hc; TCOL = T;
       FIN = Math.max(1, h.top + scrollY + pose - T);                    // la scène se décolle posée sur la place
       DEB = Math.min(FIN - 1, Math.max(0, h.top + scrollY + haut - T));  // l'animation démarre quand le masque atteint le milieu
     }
@@ -163,6 +204,10 @@ const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${
       sc.style.transform = 'translate3d(' + (DX * (1 - k)).toFixed(1) + 'px,0,0) scale(' + (S0 + (1 - S0) * k).toFixed(4) + ')';
       zone.style.opacity = lis((cur - 0.12) / 0.16).toFixed(3);              // la tête apparaît pendant le recul
       if (allumee) allumee.style.opacity = lis((cur - 0.6) / 0.25).toFixed(3); // la lumière monte par la gauche
+      recits.forEach(function (r) {
+        var de = +r.dataset.de, a = +r.dataset.a, o = Math.min(lis((cur - de) / 0.04), 1 - lis((cur - (a - 0.04)) / 0.04));
+        r.style.opacity = o.toFixed(3); r.style.transform = 'translate3d(0,' + (14 * (1 - o)).toFixed(1) + 'px,0)';
+      });
       dessiner(cur * (n - 1), force);
     }
     function demander() { if (!boucle) { boucle = true; avant = performance.now(); requestAnimationFrame(pas); } }
