@@ -28,9 +28,11 @@ const FUMEE = [[-12, 30, 1.1], [2, 52, .8], [10, 18, 1.4], [22, 44, .9], [30, 24
 const actif = fs.existsSync(path.join(process.cwd(), 'public', DOSSIER, 'grand', 'm000.webp')) && fs.existsSync(path.join(process.cwd(), 'public', DOSSIER, 'grand', 'tete.webp'));
 // Textes qui accompagnent les étapes de l'animation (de / a : moment d'apparition et de disparition, de 0 à 1)
 const RECITS = [
-  { de: 0.12, a: 0.3, sur: 'Conception', titre: 'Modélisée sur mesure', texte: 'D’une idée, d’une photo ou d’une pièce cassée, l’atelier construit le modèle 3D.' },
-  { de: 0.32, a: 0.58, sur: 'Impression', titre: 'Imprimée couche après couche', texte: 'Résine pour le détail, filament pour la résistance.' },
-  { de: 0.62, a: 0.82, sur: 'Ajustage', titre: 'Ajustée à son support', texte: 'Les cotes sont relevées sur l’original et le modèle vous est montré avant fabrication.' },
+  // place : où le texte apparaît ; anim : balayage (révélé de gauche à droite comme un scan), couches (monte par paliers
+  // comme une impression), glisse (arrive de côté et se pose)
+  { place: 'haut', anim: 'balayage', de: 0.12, a: 0.3, sur: 'Conception', titre: 'Modélisée sur mesure', texte: 'D’une idée, d’une photo ou d’une pièce cassée, l’atelier construit le modèle 3D.' },
+  { place: 'bas', anim: 'couches', de: 0.32, a: 0.58, sur: 'Impression', titre: 'Imprimée couche après couche', texte: 'Résine pour le détail, filament pour la résistance.' },
+  { place: 'cote', anim: 'glisse', de: 0.62, a: 0.82, sur: 'Ajustage', titre: 'Ajustée à son support', texte: 'Les cotes sont relevées sur l’original et le modèle vous est montré avant fabrication.' },
 ];
 const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${DOSSIER}grand/${nom}.webp` });
 ---
@@ -72,7 +74,7 @@ const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${
       <div class="hm-recits">
         <div class="hm-recits-boite">
           {RECITS.map((r) => (
-            <div class="hm-recit" data-de={r.de} data-a={r.a}>
+            <div class={`hm-recit hm-recit--${r.place}`} data-de={r.de} data-a={r.a} data-anim={r.anim}>
               <p class="hm-recit-sur">{r.sur}</p>
               <p class="hm-recit-titre">{r.titre}</p>
               <p class="hm-recit-texte">{r.texte}</p>
@@ -205,8 +207,17 @@ const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${
       zone.style.opacity = lis((cur - 0.12) / 0.16).toFixed(3);              // la tête apparaît pendant le recul
       if (allumee) allumee.style.opacity = lis((cur - 0.6) / 0.25).toFixed(3); // la lumière monte par la gauche
       recits.forEach(function (r) {
-        var de = +r.dataset.de, a = +r.dataset.a, o = Math.min(lis((cur - de) / 0.04), 1 - lis((cur - (a - 0.04)) / 0.04));
-        r.style.opacity = o.toFixed(3); r.style.transform = 'translate3d(0,' + (14 * (1 - o)).toFixed(1) + 'px,0)';
+        // entrée (ei : 0 → 1) puis sortie (eo : 0 → 1), chacune sur 5 % de l'animation, avec un style propre à chaque texte
+        var de = +r.dataset.de, a = +r.dataset.a, ei = lis((cur - de) / 0.05), eo = lis((cur - (a - 0.05)) / 0.05);
+        var op = Math.min(ei > 0 ? 1 : 0, 1 - eo), tr = '', clip = 'none';
+        if (r.dataset.anim === 'balayage') {          // révélé de gauche à droite, repart vers le haut
+          clip = 'inset(0 ' + ((1 - ei) * 100).toFixed(1) + '% 0 0)'; tr = 'translate3d(0,' + (-18 * eo).toFixed(1) + 'px,0)';
+        } else if (r.dataset.anim === 'couches') {    // monte par paliers, une couche après l'autre, puis redescend
+          var pal = Math.floor(ei * 8 + 1e-6) / 8; clip = 'inset(' + ((1 - pal) * 100).toFixed(1) + '% 0 0 0)'; tr = 'translate3d(0,' + (16 * eo).toFixed(1) + 'px,0)';
+        } else {                                      // glisse depuis la droite, ralentit et se pose, repart vers la gauche
+          op = Math.min(ei, 1 - eo); tr = 'translate3d(' + (48 * (1 - ei) - 36 * eo).toFixed(1) + 'px,0,0) scale(' + (0.96 + 0.04 * ei).toFixed(3) + ')';
+        }
+        r.style.opacity = op.toFixed(3); r.style.transform = tr; r.style.clipPath = clip; r.style.webkitClipPath = clip;
       });
       dessiner(cur * (n - 1), force);
     }

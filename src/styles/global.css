@@ -1394,16 +1394,26 @@ body:has(#form-devis) .site-footer { padding-top: 56px; }
 /* Textes des étapes de l'animation (conception, impression, ajustage) : figés à l'écran pendant la scène */
 .hm-recits-piste { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 0; pointer-events: none; }
 .hm-recits { position: sticky; top: 0; height: 100vh; height: 100svh; }
-.hm-recits-boite { position: absolute; left: 16px; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
-.hm-recits--droite { top: 50%; bottom: auto; right: auto; }
-.hm-recit { position: absolute; left: 0; right: 0; bottom: 0; opacity: 0; will-change: opacity, transform; }
-.hm-recits--droite .hm-recit { bottom: auto; top: 0; translate: 0 -50%; }
+.hm-recits-boite { position: absolute; inset: 0; }
+.hm-recits--droite { inset: 50% auto auto auto; }
+.hm-recit { position: absolute; opacity: 0; will-change: opacity, transform; }
+/* Téléphone et tablette : chaque texte à un endroit différent autour de la scène */
+.hm-recits-boite:not(.hm-recits--droite) .hm-recit { left: 16px; right: 16px; }
+.hm-recits-boite:not(.hm-recits--droite) .hm-recit--haut { top: 88px; }
+.hm-recits-boite:not(.hm-recits--droite) .hm-recit--bas { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.hm-recits-boite:not(.hm-recits--droite) .hm-recit--cote { top: 88px; text-align: right; }
+.hm-recits-boite:not(.hm-recits--droite) .hm-recit--cote .hm-recit-texte { margin-left: auto; }
+/* Ordinateur : à droite de la scène, en haut, au milieu décalé, puis en bas */
+.hm-recits--droite .hm-recit { left: 0; right: 0; translate: 0 -50%; }
+.hm-recits--droite .hm-recit--haut { top: -24vh; top: -24svh; }
+.hm-recits--droite .hm-recit--bas { top: 2vh; top: 2svh; left: 7%; }
+.hm-recits--droite .hm-recit--cote { top: 22vh; top: 22svh; }
 .hm-recit p { margin: 0; }
 .hm-recit-sur { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--atelier); }
 .hm-recit-titre { margin: 6px 0 10px !important; font-size: clamp(1.35rem, 2.6vw, 2.4rem); font-weight: 800; line-height: 1.04; text-transform: uppercase; color: var(--blanc); }
 .hm-recit-texte { max-width: 34ch; font-size: clamp(.95rem, 1.1vw, 1.05rem); line-height: 1.55; color: rgba(247, 248, 246, .74); }
 .hm-recits-boite:not(.hm-recits--droite) .hm-recit { text-shadow: 0 2px 16px rgba(0, 0, 0, .75), 0 0 2px rgba(0, 0, 0, .6); }
-@media (min-width: 961px) { .hm-recits-boite:not(.hm-recits--droite) { bottom: 48px; } }
+@media (min-width: 961px) { .hm-recits-boite:not(.hm-recits--droite) .hm-recit--bas { bottom: 48px; } }
 .hm-reduit .hm-recits-piste { display: none; }
 .hm-texte { padding-top: clamp(8px, 3vw, 40px); max-width: 26rem; display: grid; justify-items: start; gap: 18px; }
 .hm-texte p { margin: 0; font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.55; color: rgba(247, 248, 246, .78); }
