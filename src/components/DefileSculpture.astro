@@ -2,10 +2,10 @@
 // Section « façon Apple » : pendant le défilement, la sculpture (Cthulhu en 5 pièces) passe de l'éclaté à l'assemblé,
 // fait un tour complet puis la caméra s'approche de la tête. Images pré-calculées (rendus 3D de l'atelier, pas d'IA),
 // dessinées dans un canvas selon la position de défilement. Quatre textes se relaient à côté.
-// Sans images dans public/defile/cthulhu, la section n'apparaît pas. Animations réduites : image fixe + textes à la suite.
+// Sans images dans public/defile/cthulhu-v1 (renommer le dossier à chaque nouvelle version : cache d'un an), la section n'apparaît pas. Animations réduites : image fixe + textes à la suite.
 import fs from 'node:fs';
 import path from 'node:path';
-const DOSSIER = '/defile/cthulhu/';
+const DOSSIER = '/defile/cthulhu-v1/';
 const N = 120;
 const actif = fs.existsSync(path.join(process.cwd(), 'public', DOSSIER, 'c000.webp'));
 const ETAPES = [

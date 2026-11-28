@@ -8,3 +8,17 @@
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Images des animations : le nom du dossier change à chaque nouvelle version (pose-v6, cthulhu-v1…), cache d'un an sans risque
+/accueil/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/defile/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Vidéos et médias : noms non versionnés, cache d'une semaine (rechargé en arrière-plan ensuite)
+/videos/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/medias/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

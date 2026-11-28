@@ -163,8 +163,8 @@ const accept = FICHIERS.extensions.map((e) => `.${e}`).join(',');
                 <p class="error" id="e-email"></p>
               </div>
               <div class="field">
-                <label for="telephone">Téléphone <span class="req" aria-hidden="true">*</span></label>
-                <input type="tel" id="telephone" name="telephone" required maxlength={LIMITES.telephone} autocomplete="tel" inputmode="tel" aria-describedby="e-telephone" />
+                <label for="telephone"><span data-ecrit>Téléphone <span class="opt">(facultatif)</span></span><span data-rappel>Téléphone <span class="req" aria-hidden="true">*</span></span></label>
+                <input type="tel" id="telephone" name="telephone" maxlength={LIMITES.telephone} autocomplete="tel" inputmode="tel" aria-describedby="e-telephone" />
                 <p class="error" id="e-telephone"></p>
               </div>
             </div>

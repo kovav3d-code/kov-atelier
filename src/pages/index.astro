@@ -28,7 +28,8 @@ const jsonLd = {
   ],
   ...(SITE.telephone ? { telephone: SITE.telephone } : {}),
   ...(SITE.email ? { email: SITE.email } : {}),
-  ...(SITE.googleBusinessUrl ? { sameAs: [SITE.googleBusinessUrl] } : {}),
+  // Profils officiels : fiche Google et boutique Cults3D (fichiers STL de l'atelier)
+  ...([SITE.googleBusinessUrl, SITE.cultsUrl].some(Boolean) ? { sameAs: [SITE.googleBusinessUrl, SITE.cultsUrl].filter(Boolean) } : {}),
   makesOffer: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.titre, url: `${url}services#${s.id}` } })),
 };
 

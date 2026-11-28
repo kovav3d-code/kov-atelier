@@ -55,11 +55,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
     : undefined;
   if (d.nom.length < 2 || d.nom.length > LIMITES.nom) erreurs.nom = 'Indiquez votre nom et prénom.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email) || d.email.length > LIMITES.email) erreurs.email = 'Adresse e-mail invalide.';
-  if (!d.telephone) erreurs.telephone = 'Indiquez un numéro de téléphone.';
-  else if (!/^[+0-9 ().-]{6,30}$/.test(d.telephone)) erreurs.telephone = 'Numéro de téléphone invalide.';
   if (!prestation) erreurs.prestation = 'Choisissez au moins une prestation.';
-  // Demande de rappel (questionnaire) : la description devient facultative.
+  // Demande de rappel (questionnaire) : la description devient facultative, le téléphone obligatoire.
   const rappel = v('rappel') === '1';
+  // Téléphone facultatif pour une demande écrite (moins de friction), obligatoire pour être rappelé.
+  if (!d.telephone) { if (rappel) erreurs.telephone = 'Indiquez un numéro de téléphone pour être rappelé.'; }
+  else if (!/^[+0-9 ().-]{6,30}$/.test(d.telephone)) erreurs.telephone = 'Numéro de téléphone invalide.';
   if ((!rappel && d.description.length < 10) || d.description.length > LIMITES.description) erreurs.description = 'Description trop courte ou trop longue.';
   if ((d.entreprise?.length ?? 0) > LIMITES.entreprise) erreurs.entreprise = 'Nom d’entreprise trop long.';
   for (const k of ['dimensions', 'quantite', 'materiau'] as const) if ((d[k]?.length ?? 0) > LIMITES.court) erreurs[k] = 'Texte trop long.';

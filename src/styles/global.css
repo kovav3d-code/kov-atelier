@@ -1376,6 +1376,9 @@ body:has(#form-devis) .site-footer { padding-top: 56px; }
 .hm-titre { margin: 0; text-transform: uppercase; line-height: .98; letter-spacing: -.01em; font-size: clamp(2.2rem, 6.2vw, 5.6rem); max-width: 14ch; }
 .hm-fin { display: block; font-weight: 300; color: rgba(247, 248, 246, .62); }
 .hm-gras { display: block; font-weight: 800; color: var(--blanc); }
+/* Ligne de mots-clés au-dessus du titre : dit ce que fait l'atelier et où (lisible par Google, car dans le H1) */
+.hm-cle { display: block; margin-bottom: clamp(12px, 1.6vw, 20px); font-size: clamp(.72rem, .9vw, .85rem); font-weight: 700; line-height: 1.45; letter-spacing: .06em; color: var(--atelier); text-wrap: balance; }
+.hm-cle span { white-space: nowrap; }
 .hm-bas { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(24px, 4vw, 56px); align-items: start; margin-top: clamp(16px, 3vw, 32px); }
 /* L'objet : il dépasse vers le bas, hors de la carte, et descend un peu en défilant */
 .hm-objet { position: relative; pointer-events: none; margin: 0 0 calc(-1 * clamp(60px, 14vw, 240px)); }
@@ -1396,7 +1399,10 @@ body:has(#form-devis) .site-footer { padding-top: 56px; }
 /* Ordinateur : titre et texte à gauche, le masque à droite dès le haut de la carte (entièrement visible à l'ouverture) */
 @media (min-width: 900px) {
   .hm-carte { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); grid-template-rows: auto 1fr; column-gap: clamp(24px, 4vw, 56px); }
-  .hm-titre { grid-column: 1; grid-row: 1; font-size: clamp(2.6rem, 5.2vw, 5rem); }
+  /* titre sur 3 lignes : « Conçu à la main, » d'un bloc, puis « imprimé couche / après couche » */
+  .hm-titre { grid-column: 1; grid-row: 1; font-size: clamp(2.4rem, 4.2vw, 4.6rem); max-width: none; }
+  .hm-fin { white-space: nowrap; }
+  .hm-gras { max-width: 9.5em; text-wrap: balance; }
   .hm-bas { display: contents; }
   .hm-texte { grid-column: 1; grid-row: 2; align-self: start; padding: clamp(20px, 2.6vw, 36px) 0 clamp(40px, 5vw, 72px); }
   .hm-objet { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin-top: calc(-1 * clamp(16px, 3vw, 48px)); }

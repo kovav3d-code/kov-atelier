@@ -78,8 +78,8 @@ import SwitchEclate from '../components/SwitchEclate.astro';
                 {g.medias.slice(0, 3).map((m, k) => (
                   <span class="tirage" style={`--k:${k}`}>
                     {m.type === 'photo'
-                      ? <Image src={m.src} alt="" widths={[360, 560]} sizes="(max-width: 600px) 70vw, 240px" loading="lazy" />
-                      : <img src={m.poster} alt="" loading="lazy" decoding="async" />}
+                      ? <Image src={m.src} alt={m.alt} widths={[360, 560]} sizes="(max-width: 600px) 70vw, 240px" loading="lazy" />
+                      : <img src={m.poster} alt={m.alt} loading="lazy" decoding="async" />}
                     {m.type === 'video' && <span class="tirage-lecture">▶</span>}
                   </span>
                 ))}
