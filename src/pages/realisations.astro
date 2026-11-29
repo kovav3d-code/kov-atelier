@@ -20,6 +20,17 @@ const piles = await Promise.all(groupes.map(async (g) => ({
 })));
 import Modeles3D from '../components/Modeles3D.astro';
 import SwitchEclate from '../components/SwitchEclate.astro';
+import mouleTroisQuarts from '../assets/realisations/moule-eclate-trois-quarts.jpg';
+import mouleFace from '../assets/realisations/moule-eclate-face.jpg';
+import mouleEmpreinte from '../assets/realisations/moule-empreinte-detail.jpg';
+import mouleRendu from '../assets/realisations/moule-rendu.jpg';
+// Moule aluminium (rendus 3D) : textes repris de la fiche validée (src/content/realisations/moule-deux-parties.md), sans nom de client ni de modèle de voiture.
+const MOULE = [
+  { src: mouleTroisQuarts, alt: 'Vue éclatée en 3D du moule complet : plaques, colonnes de guidage et empreinte séparées les unes des autres' },
+  { src: mouleFace, alt: 'Vue éclatée de face du moule, de la buse d’injection en haut jusqu’aux plaques d’éjection en bas' },
+  { src: mouleEmpreinte, alt: 'Détail en 3D de l’empreinte de la pièce dans la partie inférieure du moule, sous la partie supérieure soulevée' },
+  { src: mouleRendu, alt: 'Rendu 3D du moule en deux parties, la partie supérieure soulevée au-dessus de l’empreinte' },
+];
 ---
 <Base title="Réalisations en impression et modélisation 3D | Kov Atelier" description="Modèles 3D conçus et sculptés à l’atelier, et photos de pièces imprimées en résine et en filament par Kov Atelier à Florange (Moselle).">
   <section class="page-head page-head--switch"><div class="wrap">
@@ -41,6 +52,40 @@ import SwitchEclate from '../components/SwitchEclate.astro';
       )}
     </div>
   </section>
+
+  <section class="section real-section" id="moule" aria-labelledby="t-moule">
+    <div class="wrap moule-grille">
+      <div class="moule-texte">
+        <h2 id="t-moule">Moule aluminium pour l’usinage</h2>
+        <p>Pour fabriquer une pièce customisée destinée à une voiture des années 70, l’atelier a conçu le moule complet en 3D : plaques, empreinte, colonnes de guidage et système d’éjection, prêts à être usinés en aluminium sur fraiseuse 5 axes.</p>
+        <dl class="moule-fiche">
+          <dt>Prestation</dt><dd>Conception de moule pour l’usinage</dd>
+          <dt>Fabrication</dt><dd>Usinage 5 axes, aluminium</dd>
+        </dl>
+        <a class="btn btn-primary" href="/devis?prestation=modelisation" data-cta="moule">Demander un devis de conception</a>
+      </div>
+      <figure class="moule-media">
+        <div class="moule-vue">
+          {MOULE.map((m, i) => <Image src={m.src} alt={m.alt} widths={[480, 800, 1100]} sizes="(max-width: 800px) 92vw, 560px" loading="lazy" data-moule={i} hidden={i !== 0} />)}
+        </div>
+        <div class="moule-vignettes" role="group" aria-label="Choisir une vue du moule">
+          {MOULE.map((m, i) => (
+            <button type="button" class="moule-vignette" data-moule-btn={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Vue ${i + 1} sur ${MOULE.length}`}>
+              <Image src={m.src} alt="" widths={[160]} sizes="80px" loading="lazy" />
+            </button>
+          ))}
+        </div>
+        <figcaption>Rendus 3D réalisés à l’atelier</figcaption>
+      </figure>
+    </div>
+  </section>
+  <script is:inline>
+    document.querySelectorAll('[data-moule-btn]').forEach((b, _, tous) => b.addEventListener('click', () => {
+      const i = b.dataset.mouleBtn;
+      tous.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll('[data-moule]').forEach((img) => { img.hidden = img.dataset.moule !== i; });
+    }));
+  </script>
 
   <section class="section real-section" id="bustes" aria-labelledby="t-bustes">
     <div class="wrap bustes-grille">
