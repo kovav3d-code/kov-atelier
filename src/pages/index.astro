@@ -37,11 +37,12 @@ const jsonLd = {
   makesOffer: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.titre, url: `${url}services#${s.id}` } })),
 };
 
+// Uniquement des faits vérifiables (logiciels utilisés, technologies, méthode déjà décrite sur le site, boutique Cults3D publique).
 const ATOUTS = [
-  { icon: 'interlocuteur', titre: 'Un interlocuteur unique', texte: 'Vous échangez directement avec l’atelier qui conçoit et fabrique votre pièce, sans intermédiaire.' },
-  { icon: 'chaine', titre: 'Du modèle à la pièce livrée', texte: 'Pas besoin de trouver un dessinateur puis un imprimeur : l’atelier conçoit la pièce, organise sa fabrication et vous la fait livrer. Le fichier seul est aussi possible.' },
-  { icon: 'outils', titre: 'Une pièce qui s’emboîte vraiment', texte: 'Les cotes sont relevées sur la pièce d’origine et le modèle vous est montré avant fabrication. Votre pièce est conçue par une personne qui répond du résultat, pas générée automatiquement.' },
-  { icon: 'lieu', titre: 'À côté du Luxembourg, livraison partout', texte: 'Basé à Florange, à côté de la frontière luxembourgeoise, l’atelier travaille pour la Moselle et le Luxembourg, et expédie les pièces dans le monde entier.' },
+  { icon: 'modelisation', titre: 'Les logiciels du métier', texte: 'SolidWorks et Shapr3D pour les pièces techniques, ZBrush et Blender pour les bustes et sculptures. Le fichier peut vous être remis en STEP pour vos propres outils.' },
+  { icon: 'impression', titre: 'Résine et filament à l’atelier', texte: 'La résine pour les détails fins (figurines, bustes, petites pièces précises), le filament pour les pièces plus grandes et robustes (supports, boîtiers, gabarits).' },
+  { icon: 'outils', titre: 'Le modèle validé avant impression', texte: 'Les cotes sont relevées sur la pièce d’origine ou d’après vos mesures, et le modèle 3D vous est montré avant fabrication.' },
+  { icon: 'artistique', titre: 'Un niveau de détail que vous pouvez juger', texte: 'Des modèles de l’atelier sont vendus en fichiers STL sur Cults3D, consultables avant de commander.', lien: SITE.cultsUrl ? { url: SITE.cultsUrl, texte: 'Voir la boutique Cults3D' } : null },
 ] as const;
 
 const BESOINS = [
@@ -50,7 +51,6 @@ const BESOINS = [
   { titre: 'Prototype avant fabrication', texte: 'Valider une forme ou un assemblage avant d’investir.' },
   { titre: 'Boîtier ou carter sur mesure', texte: 'Adapté à vos composants et à l’encombrement disponible.' },
   { titre: 'Fichier 3D à reprendre', texte: 'Correction, modification ou adaptation d’un modèle existant.' },
-  { titre: 'Buste ou sculpture sur mesure', texte: 'Sculpté numériquement, imprimé en résine et fini à l’atelier.' },
 ];
 // Mini-cas : uniquement ce qui se voit sur les photos et ce qui est déjà publié sur la page Réalisations (aucun délai ni chiffre inventé).
 // Matières validées par Valéry le 29/11/2026 (pignon en résine, boîtier en filament).
@@ -112,7 +112,7 @@ const CAS = [
     <div class="wrap">
       <div class="section-head">
         <h2 id="t-services">Ce que l’atelier réalise pour vous</h2>
-        <p>Une seule adresse pour concevoir, reproduire et fabriquer vos pièces en impression 3D. Atelier à Florange, à côté du Luxembourg, avec expédition dans le monde entier.</p>
+        <p>Une seule adresse pour concevoir, reproduire et fabriquer vos pièces en impression 3D.</p>
       </div>
       <Services />
       <p class="services-note">Prix indicatifs de départ. Commande minimum : 30 € hors livraison. Le prix final est fixé sur devis, selon la pièce, la quantité, la matière et le délai.</p>
@@ -150,11 +150,11 @@ const CAS = [
     <div class="wrap atouts-grid">
       <div class="section-head">
         <h2 id="t-atouts">Pourquoi confier votre projet à Kov Atelier</h2>
-        <p>Un atelier indépendant et polyvalent, qui suit votre projet du premier échange à la pièce finie.</p>
+        <p>Une seule personne conçoit et imprime votre pièce, et vous répond directement, depuis Florange, près de Thionville et de la frontière luxembourgeoise.</p>
       </div>
       <ul class="atouts">
         {ATOUTS.map((a) => (
-          <li class="atout"><Icon name={a.icon} /><div><h3>{a.titre}</h3><p>{a.texte}</p></div></li>
+          <li class="atout"><Icon name={a.icon} /><div><h3>{a.titre}</h3><p>{a.texte}{'lien' in a && a.lien && <> <a href={a.lien.url} target="_blank" rel="noopener">{a.lien.texte}</a></>}</p></div></li>
         ))}
       </ul>
     </div>
@@ -164,7 +164,7 @@ const CAS = [
   <section class="cta-final" aria-labelledby="t-cta">
     <div class="wrap">
       <h2 id="t-cta">Une pièce à créer, à reproduire ou à améliorer ?</h2>
-      <p>Une minute suffit pour décrire votre projet. Une photo ou quelques mots suffisent pour commencer.</p>
+      <p>Une photo ou quelques mots suffisent pour commencer : le questionnaire tient en deux questions.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="/devis" data-cta="final">Demander un devis</a>
         <a class="btn btn-ghost" href="/services">Voir les services</a>
