@@ -9,8 +9,8 @@ import DefileSculpture from '../components/DefileSculpture.astro';
 import { Image } from 'astro:assets';
 // Pignon : mise en situation générée (Higgsfield) d'après la vraie photo de la pièce ; la vraie photo reste sur la page Réalisations.
 const photoPignon = 'https://d8j0ntlcm91z4.cloudfront.net/user_3LwXxOiw3C1vCvRzveuKGl2iQ7s/hf_20261129_131908_e928026d-51d7-43c2-a574-0fdee3ae931d.png';
-// Boîtier : mise en situation générée (Higgsfield) d'après les vraies photos, écran posé sur les aimants.
-const photoBoitier = 'https://d8j0ntlcm91z4.cloudfront.net/user_3LwXxOiw3C1vCvRzveuKGl2iQ7s/hf_20261129_154032_0c8f723a-adb6-41bc-bdcd-537bb319413c.png';
+// Boîtier : mise en situation générée (Higgsfield) d'après la vraie photo du boîtier ouvert, écran posé à côté.
+const photoBoitier = 'https://d8j0ntlcm91z4.cloudfront.net/user_3LwXxOiw3C1vCvRzveuKGl2iQ7s/hf_20261129_154306_5fd074f5-788b-40e6-a020-55dd7f6c71f1.png';
 import photoContenant from '../assets/realisations/gourde-situation.jpg';
 import { SITE } from '../config/site';
 import { SERVICES } from '../config/services';
@@ -61,7 +61,7 @@ const CAS = [
     probleme: 'Le pignon double d’un aspirateur robot (couronne et petit pignon d’un seul bloc) est usé et introuvable en pièce détachée.',
     solution: 'Les deux dentures et le moyeu sont relevés sur l’original, la pièce est remodélisée puis imprimée en résine grise.',
     resultat: 'Une pièce de remplacement de même forme que l’original, pour remettre l’aspirateur en service.' },
-  { photo: photoBoitier, situation: true, alt: 'Le boîtier noir sur ses quatre pieds, sur un bureau en bois, l’écran plat posé dessus', titre: 'Boîtier PC sous support d’écran',
+  { photo: photoBoitier, situation: true, alt: 'Le boîtier noir ouvert sur un bureau en bois : deux ventilateurs, mini-PC, connecteur métallique, câbles et gravure KODY, l’écran posé à côté', titre: 'Boîtier PC sous support d’écran',
     probleme: 'Loger un ordinateur, deux ventilateurs et le câblage sous le support d’écran d’une platine, sans rien qui dépasse.',
     solution: 'Boîtier modélisé aux dimensions du support : découpes de ventilation, passages de câbles, points de vissage aux angles et nom gravé. Imprimé en filament noir mat.',
     resultat: 'Le boîtier est monté, l’ordinateur et la ventilation sont intégrés.' },
