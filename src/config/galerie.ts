@@ -73,7 +73,7 @@ export const MODELES: Modele3D[] = [
 ];
 
 export type MediaAtelier =
-  | { type: 'photo'; src: ImageMetadata; alt: string; legende: string }
+  | { type: 'photo'; src: ImageMetadata | string; alt: string; legende: string }
   | { type: 'video'; mp4: string; poster: string; alt: string; legende: string };
 
 /** Photos et vidéos de pièces réelles : impressions, finitions, pièces montées. */
@@ -96,6 +96,8 @@ export const ATELIER: MediaAtelier[] = [
   { type: 'photo', src: conteneurGris, alt: 'Maquette de conteneur aménagé avec enseigne, version brute', legende: 'Maquette de conteneur, version brute' },
   { type: 'photo', src: conteneurNoir, alt: 'La même maquette de conteneur en version noire, enseigne en relief', legende: 'Maquette de conteneur, version finie' },
   { type: 'photo', src: supportPc, alt: 'Boîtier noir ouvert installé sous un support d’écran, avec deux ventilateurs, câbles et ordinateur intégrés, gravure « KODY »', legende: 'Support d’écran pour platine : l’ordinateur et la ventilation intégrés' },
+  // Mise en situation générée (Higgsfield) d'après la vraie photo du boîtier ouvert
+  { type: 'photo', src: 'https://d8j0ntlcm91z4.cloudfront.net/user_3LwXxOiw3C1vCvRzveuKGl2iQ7s/hf_20261129_154306_5fd074f5-788b-40e6-a020-55dd7f6c71f1.png', alt: 'Le boîtier noir ouvert sur un bureau en bois : deux ventilateurs, mini-PC, connecteur métallique, câbles et gravure KODY, l’écran posé à côté', legende: 'Ce qui est intégré dans le boîtier (mise en situation)' },
   { type: 'photo', src: supportBoitier, alt: 'Boîtier noir imprimé, vide, avec ses découpes pour la connectique et ses aimants aux angles', legende: 'Le boîtier imprimé, avant montage' },
   { type: 'photo', src: supportDessus, alt: 'Boîtier vu de dessus avec deux découpes pour ventilateurs, ergots de fixation et nom gravé', legende: 'Vue de dessus : découpes de ventilation et nom gravé' },
   { type: 'photo', src: cambridgeAvant, alt: 'Maquette imprimée de la résidence Cambridge, façade avant, devant une photo du bâtiment réel affichée à l’écran', legende: 'Résidence Cambridge : la maquette face au bâtiment, côté entrée' },
@@ -123,7 +125,7 @@ export const GROUPES_ATELIER: { titre: string; legendes: string[] }[] = [
   { titre: 'Pots oursins', legendes: ['Pots oursins, brut et peint', 'Pots oursins suspendus, en situation'] },
   { titre: 'Jeu d’échecs', legendes: ['Jeu d’échecs en résine', 'L’échiquier complet'] },
   { titre: 'Sculptures organiques', legendes: ['Sculpture organique ajourée, résine', 'Pièce organique, détail des écailles', 'Pièces organiques en résine', 'Socle de diorama organique', 'Plaque sculptée en relief, résine'] },
-  { titre: 'Support d’écran pour platine', legendes: ['Support d’écran pour platine : l’ordinateur et la ventilation intégrés', 'Le boîtier imprimé, avant montage', 'Vue de dessus : découpes de ventilation et nom gravé'] },
+  { titre: 'Support d’écran pour platine', legendes: ['Support d’écran pour platine : l’ordinateur et la ventilation intégrés', 'Ce qui est intégré dans le boîtier (mise en situation)', 'Le boîtier imprimé, avant montage', 'Vue de dessus : découpes de ventilation et nom gravé'] },
   { titre: 'Maquette de la résidence Cambridge', legendes: ['Résidence Cambridge : la maquette face au bâtiment, côté entrée', 'Résidence Cambridge : façade arrière et accès au parking'] },
   { titre: 'Maquette de conteneur', legendes: ['Maquette de conteneur, version brute', 'Maquette de conteneur, version finie'] },
   { titre: 'Objets personnalisés', legendes: ['Trophée sur mesure pour une agence', 'Présentoir à montres personnalisé', 'Plaques QR code en relief'] },

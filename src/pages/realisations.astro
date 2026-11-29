@@ -15,7 +15,7 @@ const groupes = [
 const piles = await Promise.all(groupes.map(async (g) => ({
   titre: g.titre,
   medias: await Promise.all(g.medias.map(async (m) => m.type === 'photo'
-    ? { type: 'photo', src: (await getImage({ src: m.src, width: 1600, format: 'webp' })).src, alt: m.alt, legende: m.legende }
+    ? { type: 'photo', src: (await getImage({ src: m.src, width: 1600, format: 'webp', inferSize: typeof m.src === 'string' })).src, alt: m.alt, legende: m.legende }
     : { type: 'video', src: m.mp4, poster: m.poster, alt: m.alt, legende: m.legende })),
 })));
 import Modeles3D from '../components/Modeles3D.astro';
@@ -123,7 +123,7 @@ const MOULE = [
                 {g.medias.slice(0, 3).map((m, k) => (
                   <span class="tirage" style={`--k:${k}`}>
                     {m.type === 'photo'
-                      ? <Image src={m.src} alt={m.alt} widths={[360, 560]} sizes="(max-width: 600px) 70vw, 240px" loading="lazy" />
+                      ? <Image src={m.src} alt={m.alt} widths={[360, 560]} sizes="(max-width: 600px) 70vw, 240px" loading="lazy" inferSize={typeof m.src === 'string'} />
                       : <img src={m.poster} alt={m.alt} loading="lazy" decoding="async" />}
                     {m.type === 'video' && <span class="tirage-lecture">▶</span>}
                   </span>
