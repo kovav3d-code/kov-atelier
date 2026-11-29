@@ -38,7 +38,7 @@ const liste = limite ? choix.slice(0, limite) : choix;
     </li>
   ))}
 </ul>
-<script is:inline type="module" src="/scripts/visionneuse-3d.js"></script>
+<script is:inline type="module" src="/scripts/visionneuse-3d.js?v=2"></script>
 <script is:inline>
   document.querySelectorAll('[data-filtre-modele]').forEach((b, _, tous) => b.addEventListener('click', () => {
     tous.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
