@@ -1540,3 +1540,7 @@ video[data-tourner] { cursor: grab; touch-action: pan-y; }
 .moule-vignette:hover, .moule-vignette[aria-pressed="true"] { opacity: 1; border-color: var(--bleu-clair); }
 .moule-media figcaption { margin-top: 8px; font-size: .85rem; color: var(--text-2); }
 @media (max-width: 800px) { .moule-grille { grid-template-columns: 1fr; } }
+
+/* Mini-cas : mention discrète sous les images de mise en situation */
+.cas-figure { margin: 0; position: relative; }
+.cas-figure figcaption { position: absolute; right: 8px; bottom: 8px; padding: 2px 8px; border-radius: 3px; background: rgba(20,23,27,.72); color: var(--text-2); font-size: .72rem; }

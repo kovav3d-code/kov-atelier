@@ -10,4 +10,6 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [sitemap({ filter: (page) => !page.includes('/admin') && !/\/404\/?$/.test(page) })],
   build: { inlineStylesheets: 'auto' },
+  // Images de mise en situation générées sur Higgsfield : téléchargées et optimisées au moment de la construction du site
+  image: { domains: ['d8j0ntlcm91z4.cloudfront.net'] },
 });
