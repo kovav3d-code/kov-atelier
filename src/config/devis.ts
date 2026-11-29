@@ -13,7 +13,7 @@ export const DELAIS = ['Pas de délai particulier', 'Sous un mois', 'Sous deux s
 export const LIVRAISONS = ['La pièce fabriquée et livrée', 'Le fichier 3D seul (j’ai une imprimante ou un prestataire)', 'Je ne sais pas encore'];
 export const BUDGETS = ['Moins de 30 €', '30 à 100 €', '100 à 300 €', '300 à 1 000 €', 'Plus de 1 000 €', 'Je ne sais pas encore'];
 
-/** Questionnaire de qualification (page Devis) : 4 questions, puis orientation vers un appel ou le formulaire. */
+/** Questionnaire de qualification (page Devis) : 2 questions (profil, besoin), puis orientation vers un appel ou le formulaire. */
 export const PROFILS = ['Particulier', 'Professionnel'];
 export const BESOINS_QUALIF = [
   { label: 'Une pièce cassée ou introuvable', prestation: 'reproduction' },

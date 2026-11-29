@@ -34,7 +34,7 @@ const accept = FICHIERS.extensions.map((e) => `.${e}`).join(',');
         <span class="resine-eclat" aria-hidden="true"></span><span class="resine-eclat" aria-hidden="true"></span><span class="resine-eclat" aria-hidden="true"></span><span class="resine-eclat" aria-hidden="true"></span>
         <!-- Questionnaire de qualification : affiché par le script ; sans JavaScript, le formulaire reste directement accessible. -->
         <div class="qualif" id="qualif" hidden>
-          <p class="qualif-etape" id="q-etape" aria-live="polite">Question 1 sur 4</p>
+          <p class="qualif-etape" id="q-etape" aria-live="polite">Question 1 sur 2</p>
           <div class="qualif-q" data-q="profil" role="group" aria-labelledby="q-t-profil">
             <h2 id="q-t-profil">Vous êtes…</h2>
             <div class="qualif-choix">{PROFILS.map((x) => <button type="button" class="qualif-btn" data-valeur={x}>{x}</button>)}</div>
@@ -42,14 +42,6 @@ const accept = FICHIERS.extensions.map((e) => `.${e}`).join(',');
           <div class="qualif-q" data-q="besoin" role="group" aria-labelledby="q-t-besoin" hidden>
             <h2 id="q-t-besoin">De quoi avez-vous besoin ?</h2>
             <div class="qualif-choix">{BESOINS_QUALIF.map((x) => <button type="button" class="qualif-btn" data-valeur={x.label} data-prestation={x.prestation}>{x.label}</button>)}</div>
-          </div>
-          <div class="qualif-q" data-q="budget" role="group" aria-labelledby="q-t-budget" hidden>
-            <h2 id="q-t-budget">Quel budget envisagez-vous ?</h2>
-            <div class="qualif-choix">{BUDGETS.map((x) => <button type="button" class="qualif-btn" data-valeur={x}>{x}</button>)}</div>
-          </div>
-          <div class="qualif-q" data-q="delai" role="group" aria-labelledby="q-t-delai" hidden>
-            <h2 id="q-t-delai">Pour quand ?</h2>
-            <div class="qualif-choix">{DELAIS.map((x) => <button type="button" class="qualif-btn" data-valeur={x}>{x}</button>)}</div>
           </div>
 
           <div class="qualif-q qualif-fin" data-q="prioritaire" hidden>
@@ -61,11 +53,6 @@ const accept = FICHIERS.extensions.map((e) => `.${e}`).join(',');
               {telLien && <a class="btn btn-ghost" href={`tel:${telLien}`} data-mode="tel">Appeler directement</a>}
               <button type="button" class="btn btn-ghost" data-mode="ecrit">Décrire ma demande par écrit</button>
             </div>
-          </div>
-          <div class="qualif-q qualif-fin" data-q="minimum" hidden>
-            <h2>Bon à savoir</h2>
-            <p>La commande minimum est de 30 € hors livraison. Pour une très petite pièce, il est souvent plus intéressant d’en commander plusieurs ou de regrouper vos besoins.</p>
-            <div class="qualif-actions"><button type="button" class="btn btn-primary" data-mode="ecrit">Continuer ma demande</button></div>
           </div>
 
           <div class="qualif-nav">
@@ -128,6 +115,12 @@ const accept = FICHIERS.extensions.map((e) => `.${e}`).join(',');
             </div>
 
             <div class="field field-delai" data-ecrit>
+              <label for="budget">Budget envisagé <span class="opt">(facultatif)</span></label>
+              <select id="budget" name="budget" aria-describedby="h-budget"><option value="">Choisir</option>{BUDGETS.map((b) => <option>{b}</option>)}</select>
+              <p class="field-help" id="h-budget" hidden>Commande minimum : 30 € hors livraison. Pour une très petite pièce, il est souvent plus intéressant d’en commander plusieurs ou de regrouper vos besoins.</p>
+            </div>
+
+            <div class="field field-delai" data-ecrit>
               <label for="livraison">Vous souhaitez recevoir <span class="opt">(facultatif)</span></label>
               <select id="livraison" name="livraison"><option value="">Choisir</option>{LIVRAISONS.map((l) => <option>{l}</option>)}</select>
             </div>
@@ -173,7 +166,6 @@ const accept = FICHIERS.extensions.map((e) => `.${e}`).join(',');
           <div class="hp" aria-hidden="true"><label>Laisser vide <input type="text" name="site_web" tabindex="-1" autocomplete="off" /></label></div>
           <input type="hidden" name="t0" id="t0" />
           <input type="hidden" name="profil" id="profil" />
-          <input type="hidden" name="budget" id="budget" />
           <input type="hidden" name="rappel" id="rappel" />
 
           {turnstileKey

@@ -31,6 +31,10 @@ function initialiser(form: HTMLFormElement) {
 
   initialiserQualif(form, bouton);
 
+  // Budget facultatif : rappel du minimum de commande si le plus petit budget est choisi.
+  const budget = el<HTMLSelectElement>('budget');
+  budget?.addEventListener('change', () => { el('h-budget').hidden = budget.value !== BUDGET_MINIMUM; });
+
   let fichiers: File[] = [];
   let commence = false;
   const ext = (n: string) => (n.includes('.') ? n.split('.').pop()!.toLowerCase() : '');
@@ -186,20 +190,20 @@ function initialiser(form: HTMLFormElement) {
 }
 
 /**
- * Questionnaire de qualification : 4 questions (profil, besoin, budget, délai), puis
- * appel ou rappel pour les dossiers prioritaires, rappel du minimum de commande pour les petits budgets,
- * sinon le formulaire directement. Les réponses pré-remplissent le formulaire.
+ * Questionnaire de qualification réduit à 2 questions (profil, besoin), puis
+ * appel ou rappel pour les dossiers prioritaires, sinon le formulaire directement.
+ * Budget et délai sont des champs facultatifs du formulaire. Les réponses pré-remplissent le formulaire.
  */
 function initialiserQualif(form: HTMLFormElement, bouton: HTMLButtonElement) {
   const trouve = document.getElementById('qualif');
   if (!trouve) return;
   const qualif: HTMLElement = trouve;
   const el = (id: string) => document.getElementById(id) as HTMLElement;
-  const ORDRE = ['profil', 'besoin', 'budget', 'delai'] as const;
+  const ORDRE = ['profil', 'besoin'] as const;
   const reponses: Record<string, string> = {};
   let prestation = '';
   let dejaApplique = ''; // prestation cochée par une réponse précédente
-  let courant = 0; // index dans ORDRE, ou 4 pour les écrans de fin
+  let courant = 0; // index dans ORDRE, ou ORDRE.length pour l'écran de fin
   const ecrans = Array.from(qualif.querySelectorAll<HTMLElement>('.qualif-q'));
   const etape = el('q-etape');
   const retour = el('q-retour');
@@ -235,9 +239,6 @@ function initialiserQualif(form: HTMLFormElement, bouton: HTMLButtonElement) {
 
   function appliquer() {
     (el('profil') as HTMLInputElement).value = reponses.profil ?? '';
-    (el('budget') as HTMLInputElement).value = reponses.budget ?? '';
-    const delai = form.querySelector<HTMLSelectElement>('#delai');
-    if (delai && reponses.delai) delai.value = reponses.delai;
     if (prestation) {
       for (const c of form.querySelectorAll<HTMLInputElement>('input[name="prestation"]')) {
         if (c.value === dejaApplique && c.value !== prestation) c.checked = false; // réponse modifiée
@@ -250,10 +251,9 @@ function initialiserQualif(form: HTMLFormElement, bouton: HTMLButtonElement) {
 
   function terminer() {
     appliquer();
-    const prioritaire = estPrioritaire(reponses.profil ?? null, reponses.budget ?? null, prestation ? [prestation] : []);
+    const prioritaire = estPrioritaire(reponses.profil ?? null, null, prestation ? [prestation] : []);
     courant = ORDRE.length;
     if (prioritaire) { suivre('qualif_termine', 'prioritaire'); montrer('prioritaire'); }
-    else if (reponses.budget === BUDGET_MINIMUM) { suivre('qualif_termine', 'minimum'); montrer('minimum'); }
     else { suivre('qualif_termine', 'direct'); ouvrir('ecrit'); }
   }
 
