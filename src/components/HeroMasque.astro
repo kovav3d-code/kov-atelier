@@ -3,10 +3,10 @@
 // et un texte court + devis. Sous la fumée, une deuxième structure : « Ce que fait l'atelier » avec, à gauche, une tête
 // encapuchonnée (rendu 3D) sur laquelle le masque vient se poser.
 // Animation (version B validée par Valéry) : une scène fixe et sombre au milieu de l'écran où la tête et le masque restent
-// ensemble, sur environ 2 hauteurs d'écran de défilement. Le masque naît en maillage 3D (fil de fer), la caméra recule
-// pendant que la tête apparaît, il s'imprime couche par couche à droite de la tête (ligne de dépôt lumineuse, stries),
-// est fini (stries effacées, résine blanche), vient en face du visage, marque un temps et se pose ; un reflet le balaie.
-// Trois courts textes accompagnent les étapes (conception, impression, ajustage). La scène se décolle exactement sur la
+// ensemble, sur environ 2 hauteurs d'écran de défilement. Le masque, en maillage 3D (fil de fer), tourne sur lui-même à
+// droite de la tête, vient en face du visage et s'y pose ; une fois en place, il se matérialise couche par couche en
+// résine (ligne de dépôt lumineuse, stries), est fini (stries effacées, résine blanche) et un reflet le balaie.
+// Trois courts textes accompagnent les étapes (conception, ajustage, impression). La scène se décolle exactement sur la
 // place de la tête et la page reprend.
 // Fluidité : la scène est collante (position: sticky, gérée par le navigateur) ; la progression suit le doigt avec un
 // léger amorti ; 120 images avec fondu entre deux images voisines ; images décodées en arrière-plan autour de la
@@ -15,12 +15,12 @@
 // Animations réduites : la tête masquée, sans mouvement. Position du masque : réglée par Valéry dans Nomad.
 import fs from 'node:fs';
 import path from 'node:path';
-const DOSSIER = '/accueil/pose-v8/';      // changer le nom du dossier à chaque nouvelle version (cache des navigateurs)
+const DOSSIER = '/accueil/pose-v9/';      // changer le nom du dossier à chaque nouvelle version (cache des navigateurs)
 const N = 120;
 // Deux séquences : « grand » (ordinateur, tablette) et « petit » (téléphone, trajet plus serré pour rester dans l'écran).
 // Pour chacune : taille de la tête, place de la tête dans le cadre du masque (gauche, haut, largeur, hauteur en fractions)
 // et centre du masque sur la 1re image.
-const G = { tete: [800, 994], cadre: [0, 0.091, 0.5974, 0.909], m0: [0.3338, 0.4904] };
+const G = { tete: [800, 994], cadre: [0, 0.091, 0.5983, 0.909], m0: [0.3343, 0.4904] };
 const P = { tete: [540, 669], cadre: [0, 0.0962, 0.7617, 0.9038], m0: [0.4252, 0.4939] };
 const [L, H] = G.tete;
 // Volutes de fumée : [gauche %, haut %, taille relative]
@@ -30,9 +30,9 @@ const actif = fs.existsSync(path.join(process.cwd(), 'public', DOSSIER, 'grand',
 const RECITS = [
   // place : où le texte apparaît ; anim : balayage (révélé de gauche à droite comme un scan), couches (monte par paliers
   // comme une impression), glisse (arrive de côté et se pose)
-  { place: 'haut', anim: 'balayage', de: 0.12, a: 0.3, sur: 'Conception', titre: 'Modélisée sur mesure', texte: 'D’une idée, d’une photo ou d’une pièce cassée, l’atelier construit le modèle 3D.' },
-  { place: 'bas', anim: 'couches', de: 0.32, a: 0.58, sur: 'Impression', titre: 'Imprimée couche après couche', texte: 'Résine pour le détail, filament pour la résistance.' },
-  { place: 'cote', anim: 'glisse', de: 0.62, a: 0.82, sur: 'Ajustage', titre: 'Ajustée à son support', texte: 'Les cotes sont relevées sur l’original et le modèle vous est montré avant fabrication.' },
+  { place: 'haut', anim: 'balayage', de: 0.12, a: 0.32, sur: 'Conception', titre: 'Modélisée sur mesure', texte: 'D’une idée, d’une photo ou d’une pièce cassée, l’atelier construit le modèle 3D.' },
+  { place: 'cote', anim: 'glisse', de: 0.42, a: 0.66, sur: 'Ajustage', titre: 'Ajustée à son support', texte: 'Les cotes sont relevées sur l’original et le modèle vous est montré avant fabrication.' },
+  { place: 'bas', anim: 'couches', de: 0.7, a: 0.92, sur: 'Impression', titre: 'Imprimée couche après couche', texte: 'Résine pour le détail, filament pour la résistance.' },
 ];
 const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${DOSSIER}grand/${nom}.webp` });
 ---
