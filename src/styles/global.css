@@ -1544,3 +1544,9 @@ video[data-tourner] { cursor: grab; touch-action: pan-y; }
 /* Mini-cas : mention discrète sous les images de mise en situation */
 .cas-figure { margin: 0; position: relative; }
 .cas-figure figcaption { position: absolute; right: 8px; bottom: 8px; padding: 2px 8px; border-radius: 3px; background: rgba(20,23,27,.72); color: var(--text-2); font-size: .72rem; }
+
+/* Ordinateur : barre de défilement du navigateur masquée (la page défile toujours à la molette, au pavé et au clavier) */
+@media (pointer: fine) {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; width: 0; height: 0; }
+}
