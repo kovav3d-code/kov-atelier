@@ -1389,6 +1389,9 @@ body:has(#form-devis) .site-footer { padding-top: 56px; }
 .hm-scene { position: sticky; top: calc(50vh - var(--my, 300px)); top: calc(50svh - var(--my, 300px)); will-change: transform; opacity: 0; transition: opacity .6s ease; }
 .hm-pret .hm-scene { opacity: 1; }
 .hm-zone { position: absolute; z-index: 1; isolation: isolate; opacity: 0; }   /* la tête reste sous le masque */
+.hm-matrice { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; opacity: 0;
+  -webkit-mask-image: radial-gradient(ellipse 46% 50% at var(--mx, 40%) 50%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 46% 50% at var(--mx, 40%) 50%, #000 40%, transparent 100%); }   /* pluie de caractères discrète */
 .hm-canvas { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; display: block; }
 .hm-reduit .hm-piste { display: none; }
 /* Textes des étapes de l'animation (conception, impression, ajustage) : figés à l'écran pendant la scène */
