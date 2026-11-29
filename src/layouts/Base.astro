@@ -77,6 +77,8 @@ const donnees = [...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
     <script>
       // Mesure d'audience des conversions, sans cookie ni donnée personnelle (compteurs agrégés).
       import { suivre } from '../scripts/suivi';
+      import { defilementDoux } from '../scripts/defilement-doux';
+      defilementDoux();
       document.addEventListener('click', (e) => {
         const cta = (e.target as HTMLElement).closest<HTMLElement>('[data-cta]');
         if (cta) suivre('devis_clic', cta.dataset.cta);

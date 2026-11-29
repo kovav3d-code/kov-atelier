@@ -225,7 +225,9 @@ const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${
     function pas(maintenant) {
       var dt = Math.min(64, maintenant - avant); avant = maintenant;
       var ecart = cible - cur;
-      cur = Math.abs(ecart) < 0.0004 ? cible : cur + ecart * (1 - Math.pow(1 - 0.16, dt / 16.7));
+      // avec le défilement doux (souris), la page est déjà amortie : l'animation la suit de plus près
+      var am = window.__defilementDoux ? 0.3 : 0.16;
+      cur = Math.abs(ecart) < 0.0004 ? cible : cur + ecart * (1 - Math.pow(1 - am, dt / 16.7));
       fenetre(); appliquer(forcer); forcer = false;
       if (cur !== cible) requestAnimationFrame(pas); else boucle = false;
     }
