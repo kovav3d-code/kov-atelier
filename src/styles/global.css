@@ -1483,6 +1483,6 @@ body:has(#form-devis) .site-footer { padding-top: 56px; }
 .hm-suite-texte > p:not(.hm-sur) { margin: 0; color: rgba(247, 248, 246, .75); line-height: 1.6; }
 @media (max-width: 799px) {
   .hm-suite { grid-template-columns: 1fr; }
-  /* téléphone : le masque va jusqu'à 1,30 largeur de tête à droite, la tête reste à gauche pour qu'il tienne dans l'écran */
-  .hm-place { width: min(100%, 470px, calc((100vw - 34px) / 1.30)); margin: 0; }
+  /* téléphone : le masque et son halo vont jusqu'à 1,38 largeur de tête à droite, la tête reste à gauche pour qu'ils tiennent dans l'écran */
+  .hm-place { width: min(100%, 470px, calc((100vw - 34px) / 1.38)); margin: 0; }
 }
