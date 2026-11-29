@@ -100,3 +100,34 @@ document.querySelectorAll('video[data-boucle]').forEach((v) => {
   if (reduit) return;
   new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.3 }).observe(v);
 });
+
+// Rotation à la main : glisser horizontalement sur une vidéo 360° fait tourner le modèle (souris ou doigt).
+// Un tour complet = toute la largeur de la vignette. Au relâchement, la rotation automatique reprend.
+document.querySelectorAll('video[data-tourner]').forEach((v) => {
+  const scene = v.parentElement;
+  let actif = false, x0 = 0, t0 = 0, cible = null, enAttente = false;
+  const chercher = () => {
+    if (cible === null) { enAttente = false; return; }
+    if (v.seeking) { requestAnimationFrame(chercher); return; }
+    v.currentTime = cible; cible = null; requestAnimationFrame(chercher);
+  };
+  scene.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || !v.duration) return;
+    actif = true; x0 = e.clientX; t0 = v.currentTime; v.pause();
+    scene.setPointerCapture(e.pointerId); scene.classList.add('tourne');
+  });
+  scene.addEventListener('pointermove', (e) => {
+    if (!actif) return;
+    const d = v.duration;
+    let t = (t0 + ((e.clientX - x0) / scene.clientWidth) * d) % d; if (t < 0) t += d;
+    cible = Math.min(t, d - 0.04);
+    if (!enAttente) { enAttente = true; requestAnimationFrame(chercher); }
+  });
+  const fin = () => {
+    if (!actif) return; actif = false; scene.classList.remove('tourne');
+    if (!reduit) v.play().catch(() => {});
+  };
+  scene.addEventListener('pointerup', fin); scene.addEventListener('pointercancel', fin);
+  // les navigateurs ne chargent que l'en-tête : on charge la vidéo dès le survol pour que la rotation réponde tout de suite
+  scene.addEventListener('pointerenter', () => { if (v.preload !== 'auto') { v.preload = 'auto'; } }, { once: true });
+});

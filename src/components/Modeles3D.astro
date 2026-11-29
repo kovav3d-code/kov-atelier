@@ -7,10 +7,12 @@ import { MODELES as TOUS } from '../config/galerie';
 // N'affiche que les modèles dont la vidéo ou le fichier est bien présent dans public/ (vérifié au build).
 const present = (u?: string) => !!u && fs.existsSync(path.join(process.cwd(), 'public', u));
 const MODELES = TOUS.filter((m) => present(m.fichier) || present(m.video?.mp4));
-interface Props { limite?: number; filtres?: boolean }
-const { limite, filtres = false } = Astro.props;
+interface Props { limite?: number; filtres?: boolean; ids?: string[] }
+const { limite, filtres = false, ids } = Astro.props;
 const categories = [...new Set(MODELES.map((m) => m.categorie))];
-const liste = limite ? MODELES.slice(0, limite) : MODELES;
+// ids : choisir les modèles affichés (l'accueil évite ceux déjà présentés dans les mini-cas)
+const choix = ids ? ids.map((i) => MODELES.find((m) => m.id === i)).filter((m): m is (typeof MODELES)[number] => !!m) : MODELES;
+const liste = limite ? choix.slice(0, limite) : choix;
 ---
 {filtres && (
   <div class="filters" role="group" aria-label="Filtrer les modèles">
@@ -25,11 +27,11 @@ const liste = limite ? MODELES.slice(0, limite) : MODELES;
         {m.fichier ? (
           <div class="modele-canvas" data-modele-3d data-fichier={m.fichier} data-couleur={m.couleur} role="img" aria-label={m.alt}></div>
         ) : m.video && (
-          <video data-boucle muted loop playsinline preload="metadata" poster={m.video.poster} aria-label={m.alt}>
+          <video data-boucle data-tourner muted loop playsinline preload="metadata" poster={m.video.poster} aria-label={m.alt}>
             <source src={m.video.mp4} type="video/mp4" />
           </video>
         )}
-        <span class="modele-badge" aria-hidden="true">360°</span>
+        <span class="modele-badge" aria-hidden="true">{m.video ? '↔ 360°' : '360°'}</span>
       </div>
       <p class="modele-titre">{m.titre}</p>
       {m.legende && <p class="modele-legende">{m.legende}</p>}

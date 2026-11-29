@@ -1499,3 +1499,26 @@ body:has(#form-devis) .site-footer { padding-top: 56px; }
   /* téléphone : le masque et son halo vont jusqu'à 1,38 largeur de tête à droite, la tête reste à gauche pour qu'ils tiennent dans l'écran */
   .hm-place { width: min(100%, 470px, calc((100vw - 34px) / 1.38)); margin: 0; }
 }
+
+/* ---------- Passe visuelle du 29/11/2026 (lot 2, point 6) ---------- */
+/* Navigation « imprimante » : seulement là où elle a la place de ne rien recouvrir, sans voyant qui clignote */
+@media (max-width: 1659px) { .nav-imp { display: none !important; } }
+.nav-imp-led { animation: none !important; }
+/* Plus de petites étiquettes en capitales espacées dans le haut de page (le grand titre reste tel quel) */
+.hm-cle { text-transform: none; letter-spacing: .01em; font-weight: 650; }
+.hm-lien, .hm-sur { text-transform: none; letter-spacing: .01em; }
+.hm-lien { font-size: .9rem; }
+.hm-sur { font-size: .9rem; }
+/* Page Services : les raccourcis en deux rangées égales de trois, plus de bouton isolé */
+@media (min-width: 900px) { .sommaire { display: grid; grid-template-columns: repeat(3, max-content); } .sommaire a { text-align: center; } }
+/* Devis : cadre du questionnaire en simple filet, sans reflet turquoise */
+.form-card--resine { border: 1px solid var(--line-strong); box-shadow: none; }
+.form-card--resine::after { display: none; }
+/* Réalisations : les pièces s'impriment à l'ouverture puis restent posées (plus de flottement en boucle) */
+.sw-piece img, .sw-boitier img, .sw-base img { animation: sw-imprime var(--duree) steps(26, end) var(--t0) both; }
+/* Rythme vertical un peu plus serré entre les sections */
+.section { padding: clamp(56px, 7vw, 96px) 0; }
+/* Vidéos 360° qu'on fait tourner à la main */
+video[data-tourner] { cursor: grab; touch-action: pan-y; }
+.modele-scene { touch-action: pan-y; }
+.modele-scene.tourne, .modele-scene.tourne video { cursor: grabbing; }
