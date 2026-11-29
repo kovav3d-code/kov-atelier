@@ -295,6 +295,16 @@ html { scrollbar-color: var(--line-strong) var(--graphite); }
 .besoins strong { display: block; color: var(--on-dark); font-weight: 650; margin-bottom: 2px; }
 .secteurs { margin-top: 28px; font-size: .95rem; }
 @media (max-width: 960px) { .pros-grid { grid-template-columns: 1fr; } }
+/* Mini-cas : photo, puis problème / solution / résultat, sans cadre */
+.cas { margin-top: clamp(64px, 8vw, 112px); }
+.cas-titre { font-size: clamp(1.4rem, 2.2vw, 1.8rem); color: var(--on-dark); margin-bottom: clamp(24px, 3vw, 36px); }
+.cas-liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 48px); }
+.cas-photo { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; }
+.cas-item h4 { font-size: 1.2rem; color: var(--on-dark); margin: 20px 0 4px; }
+.cas-item dl { margin: 0; }
+.cas-item dt { margin-top: 14px; font-size: .74rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: #D9C3A0; }
+.cas-item dd { margin: 4px 0 0; color: var(--on-dark-2); font-size: .96rem; line-height: 1.55; }
+@media (max-width: 960px) { .cas-liste { grid-template-columns: 1fr; max-width: 560px; } .cas-photo { aspect-ratio: 4 / 3; } }
 
 /* ---------- Appel à l'action final ---------- */
 .cta-final { position: relative; overflow: hidden; color: var(--on-dark); padding: clamp(72px, 9vw, 120px) 0;

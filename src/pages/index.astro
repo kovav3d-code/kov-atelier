@@ -6,6 +6,10 @@ import Modeles3D from '../components/Modeles3D.astro';
 import Icon from '../components/Icon.astro';
 import HeroMasque from '../components/HeroMasque.astro';
 import DefileSculpture from '../components/DefileSculpture.astro';
+import { Image } from 'astro:assets';
+import photoPignon from '../assets/realisations/pignon-avant-apres.jpg';
+import photoBoitier from '../assets/realisations/support-ecran-pc-integre.jpg';
+import photoContenant from '../assets/realisations/gourde-situation.jpg';
 import { SITE } from '../config/site';
 import { SERVICES } from '../config/services';
 
@@ -48,6 +52,22 @@ const BESOINS = [
   { titre: 'Fichier 3D à reprendre', texte: 'Correction, modification ou adaptation d’un modèle existant.' },
   { titre: 'Buste ou sculpture sur mesure', texte: 'Sculpté numériquement, imprimé en résine et fini à l’atelier.' },
 ];
+// Mini-cas : uniquement ce qui se voit sur les photos et ce qui est déjà publié sur la page Réalisations (aucun délai ni chiffre inventé).
+// Matières validées par Valéry le 29/11/2026 (pignon en résine, boîtier en filament).
+const CAS = [
+  { photo: photoPignon, alt: 'Dans une main, le pignon d’origine usé et noirci à côté de la pièce de remplacement imprimée en gris', titre: 'Pignon d’aspirateur robot',
+    probleme: 'Le pignon double d’un aspirateur robot (couronne et petit pignon d’un seul bloc) est usé et introuvable en pièce détachée.',
+    solution: 'Les deux dentures et le moyeu sont relevés sur l’original, la pièce est remodélisée puis imprimée en résine grise.',
+    resultat: 'Une pièce de remplacement de même forme que l’original, pour remettre l’aspirateur en service.' },
+  { photo: photoBoitier, alt: 'Boîtier noir ouvert installé sous un support d’écran, avec deux ventilateurs, câbles et ordinateur intégrés', titre: 'Boîtier PC sous support d’écran',
+    probleme: 'Loger un ordinateur, deux ventilateurs et le câblage sous le support d’écran d’une platine, sans rien qui dépasse.',
+    solution: 'Boîtier modélisé aux dimensions du support : découpes de ventilation, passages de câbles, points de vissage aux angles et nom gravé. Imprimé en filament noir mat.',
+    resultat: 'Le boîtier est monté, l’ordinateur et la ventilation sont intégrés.' },
+  { photo: photoContenant, alt: 'Contenant cylindrique à anse et molette latérale posé sur un banc en forêt', titre: 'Contenant fileté à anse',
+    probleme: 'Un contenant robuste et facile à transporter, avec un bouchon qui se visse sans forcer.',
+    solution: 'Assemblage de cinq pièces (corps, socle à robinet, bouchon, anse articulée, molette) et filetage dimensionné pour un vissage précis.',
+    resultat: 'Le prototype a été testé en extérieur.' },
+];
 ---
 <Base
   title="Impression 3D et modélisation sur mesure à Florange | Kov Atelier"
@@ -71,6 +91,22 @@ const BESOINS = [
         </ul>
         <p class="secteurs">Vos plans et fichiers peuvent être joints directement à la demande : STEP, STL, OBJ, 3MF, PDF ou photos.</p>
       </div>
+    </div>
+    <div class="wrap cas">
+      <h3 class="cas-titre">Trois pièces sorties de l’atelier</h3>
+      <ul class="cas-liste">
+        {CAS.map((c) => (
+          <li class="cas-item">
+            <Image class="cas-photo" src={c.photo} alt={c.alt} widths={[420, 720]} sizes="(max-width: 960px) 92vw, 380px" loading="lazy" />
+            <h4>{c.titre}</h4>
+            <dl>
+              <dt>Le problème</dt><dd>{c.probleme}</dd>
+              <dt>Ce que l’atelier a fait</dt><dd>{c.solution}</dd>
+              <dt>Le résultat</dt><dd>{c.resultat}</dd>
+            </dl>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -140,7 +176,7 @@ const BESOINS = [
   const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduit && 'IntersectionObserver' in window) {
     const groupes = [
-      '#professionnels .section-head', '#professionnels .besoins li', '#professionnels .secteurs',
+      '#professionnels .section-head', '#professionnels .besoins li', '#professionnels .secteurs', '#professionnels .cas-titre', '#professionnels .cas-item',
       '#services .section-head', '#services .service', '#services .services-note',
       '#realisations .section-head', '#realisations .modele', '#realisations .sous-titre-real', '#realisations .atelier-bande li',
       '#methode .section-head', '#methode .step',
