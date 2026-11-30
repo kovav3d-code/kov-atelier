@@ -1550,3 +1550,12 @@ video[data-tourner] { cursor: grab; touch-action: pan-y; }
   html { scrollbar-width: none; }
   html::-webkit-scrollbar { display: none; width: 0; height: 0; }
 }
+
+/* Modèles 3D : rendus sur la couleur exacte du site, sans cadre, bords adoucis pour se fondre dans la page */
+.modele--studio .modele-scene { background: transparent; box-shadow: none; border-radius: 0; overflow: visible; }
+.modele--studio .modele-scene video {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
+}
