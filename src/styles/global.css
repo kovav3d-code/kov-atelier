@@ -1550,3 +1550,10 @@ video[data-tourner] { cursor: grab; touch-action: pan-y; }
   html { scrollbar-width: none; }
   html::-webkit-scrollbar { display: none; width: 0; height: 0; }
 }
+
+/* Réalisations, bustes : fragment de bronze qui tourne en flottant (vidéo sur fond noir fondue dans la page) */
+.bustes-grille--fragment { grid-template-columns: minmax(0, 300px) minmax(0, 1fr) minmax(0, 340px); }
+.bustes-fragment { margin: 0; }
+.bustes-fragment video { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; mix-blend-mode: lighten; }
+@media (max-width: 1100px) { .bustes-grille--fragment { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); } .bustes-grille--fragment .bustes-video { grid-column: 1 / -1; max-width: 340px; margin-inline: auto; } }
+@media (max-width: 800px) { .bustes-grille--fragment { grid-template-columns: 1fr; } .bustes-fragment { max-width: 260px; margin-inline: auto; } }
