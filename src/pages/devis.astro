@@ -31,6 +31,7 @@ const accept = FICHIERS.extensions.map((e) => `.${e}`).join(',');
           <li><strong>Aucune idée du budget ?</strong> Choisissez « Je ne sais pas encore » : le prix est fixé dans le devis, avant toute fabrication.</li>
           <li><strong>Une seule pièce ?</strong> C’est bienvenu, à partir de 30 € de commande hors livraison.</li>
           <li><strong>Peur que ça ne s’adapte pas ?</strong> Le modèle 3D vous est montré avant impression.</li>
+          <li><strong>Projet confidentiel ?</strong> Un accord de confidentialité peut être signé avant l’envoi de vos fichiers.</li>
         </ul>
         <p class="aside-appel">Vous préférez en parler ? <button type="button" class="aside-appel-lien" data-mode="rappel">Choisir un créneau d’appel</button>{telLien && <> ou <a href={`tel:${telLien}`}>appeler directement</a></>}.</p>
       </aside>
@@ -116,7 +117,8 @@ const accept = FICHIERS.extensions.map((e) => `.${e}`).join(',');
 
             <div class="field field-delai" data-ecrit>
               <label for="delai">Délai souhaité <span class="opt">(facultatif)</span></label>
-              <select id="delai" name="delai"><option value="">Choisir</option>{DELAIS.map((d) => <option>{d}</option>)}</select>
+              <select id="delai" name="delai" aria-describedby="h-delai"><option value="">Choisir</option>{DELAIS.map((d) => <option>{d}</option>)}</select>
+              <p class="field-help" id="h-delai">Conception et impression : une semaine minimum. Modèle 3D seul : un jour minimum avec l’option urgence.</p>
             </div>
 
             <div class="field field-delai" data-ecrit>

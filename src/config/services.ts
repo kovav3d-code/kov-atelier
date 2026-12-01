@@ -10,7 +10,7 @@ export const SERVICES = [
     texte: 'Vous n’avez pas besoin de savoir dessiner en 3D. À partir de ce que vous avez sous la main, l’atelier construit un modèle numérique fidèle, que vous pouvez faire fabriquer ici ou ailleurs.',
     listes: [
       { titre: 'Vous pouvez partir de', items: ['un croquis à main levée ou un plan coté', 'des photos accompagnées de quelques mesures', 'une pièce existante', 'une simple description de votre besoin'] },
-      { titre: 'Vous recevez', items: ['au choix : le fichier seul, ou la pièce fabriquée et livrée chez vous', 'un fichier prêt pour l’impression 3D (STL, 3MF)', 'pour les pièces techniques, un format d’échange comme le STEP, selon ce qui est convenu'] },
+      { titre: 'Vous recevez', items: ['au choix : le fichier 3D seul (conception seule), ou la pièce fabriquée et livrée chez vous', 'un fichier prêt pour l’impression 3D (STL, 3MF)', 'pour les pièces techniques, un format d’échange comme le STEP, selon ce qui est convenu'] },
     ],
     note: 'SolidWorks et Shapr3D pour les pièces mécaniques, Blender et ZBrush pour les formes libres.',
   },

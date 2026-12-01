@@ -41,6 +41,10 @@ export const FAQ: Question[] = [
   {
     q: 'Comment être sûr que la pièce s’adaptera ?',
     r: 'Les cotes sont relevées sur la pièce d’origine ou d’après vos mesures, et le modèle 3D vous est montré avant fabrication. Rien n’est imprimé tant que vous ne l’avez pas validé.',
+  },
+  {
+    q: 'Mon projet est confidentiel. Puis-je vous faire signer un accord ?',
+    r: 'Oui. Un accord de confidentialité peut être signé à votre demande, avant que vous n’envoyiez vos plans ou vos fichiers.',
     accueil: true,
   },
   {
@@ -53,11 +57,15 @@ export const FAQ: Question[] = [
   },
   {
     q: 'Mon délai est très serré. Que faire ?',
-    r: 'Précisez-le dès la demande (le formulaire propose l’option « Urgent ») ou appelez directement l’atelier. Le délai fait partie de l’étude et du prix.',
+    r: 'Comptez une semaine minimum pour la conception et l’impression d’une pièce. Pour un modèle 3D seul, sans impression, l’option urgence permet de descendre à un jour minimum. Précisez votre délai dès la demande ou appelez directement l’atelier : il fait partie de l’étude et du prix.',
   },
   {
     q: 'J’ai déjà une imprimante 3D ou un prestataire. Puis-je recevoir seulement le fichier ?',
-    r: 'Oui. Vous choisissez : le fichier seul (STL, 3MF, ou STEP pour les pièces techniques selon ce qui est convenu), ou la pièce fabriquée et livrée chez vous.',
+    r: 'Oui : commandez la conception seule. Vous recevez alors le fichier 3D (STL, 3MF, ou STEP pour les pièces techniques selon ce qui est convenu).',
+  },
+  {
+    q: 'Si je commande la pièce fabriquée, est-ce que je reçois aussi le fichier ?',
+    r: 'Non. Le fichier source n’est remis que lorsque vous commandez la conception seule. Si vous commandez la pièce fabriquée et livrée, le fichier reste à l’atelier.',
   },
   {
     q: 'Pourquoi ne pas passer par une plateforme d’impression en ligne ?',

@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+// Calculateur : coût d'une machine arrêtée en attendant une pièce. Tout est calculé dans le navigateur, rien n'est envoyé.
+// Aucun délai promis : le délai de l'atelier est prérempli à 7 jours (minimum annoncé pour conception + impression) et modifiable.
+---
+<Base
+  title="Combien vous coûte une pièce introuvable ? Calcul du coût d’arrêt | Kov Atelier"
+  description="Calculez en une minute ce que coûte une machine arrêtée en attendant une pièce d’origine, et comparez avec une pièce refabriquée en impression 3D. Résultat à joindre à votre demande de devis."
+>
+  <section class="page-head"><div class="wrap">
+    <h1>Combien vous coûte une pièce introuvable ?</h1>
+    <p class="lead">Une machine arrêtée coûte chaque jour. Ce calcul compare l’attente de la pièce d’origine et une pièce refabriquée, pour décider vite et justifier la dépense auprès de votre direction.</p>
+  </div></section>
+
+  <section class="wrap calc-grid">
+    <form class="form-card" id="calc" novalidate>
+      <div class="field">
+        <label for="c-jour">Coût d’une journée d’arrêt (€)</label>
+        <input type="text" inputmode="decimal" id="c-jour" autocomplete="off" placeholder="Ex. 800" />
+        <p class="field-help">Production perdue, personnel immobilisé, pénalités de retard : une estimation suffit.</p>
+      </div>
+      <div class="field">
+        <label for="c-origine">Délai pour obtenir la pièce d’origine (jours)</label>
+        <input type="text" inputmode="numeric" id="c-origine" autocomplete="off" placeholder="Ex. 45" />
+        <p class="field-help">Délai annoncé par le fabricant ou le fournisseur. Si la pièce n’existe plus, mettez le délai le plus réaliste.</p>
+      </div>
+      <div class="field">
+        <label for="c-atelier">Délai avec une pièce refabriquée (jours)</label>
+        <input type="text" inputmode="numeric" id="c-atelier" autocomplete="off" value="7" />
+        <p class="field-help">Une semaine minimum pour la conception et l’impression. Le délai exact est fixé dans le devis.</p>
+      </div>
+      <div class="field">
+        <label for="c-prix">Prix de la pièce refabriquée (€) <span class="opt">(facultatif)</span></label>
+        <input type="text" inputmode="decimal" id="c-prix" autocomplete="off" placeholder="Si vous avez déjà un devis" />
+      </div>
+    </form>
+
+    <div class="calc-resultat" aria-live="polite">
+      <p class="calc-vide" id="r-vide">Renseignez le coût d’une journée d’arrêt et le délai de la pièce d’origine.</p>
+      <dl id="r-chiffres" hidden>
+        <dt>En attendant la pièce d’origine</dt><dd id="r-origine"></dd>
+        <dt>Avec une pièce refabriquée</dt><dd id="r-atelier"></dd>
+        <dt class="calc-ecart-t">Différence</dt><dd class="calc-ecart" id="r-ecart"></dd>
+      </dl>
+      <div class="hero-actions" id="r-actions" hidden>
+        <a class="btn btn-primary" id="r-devis" href="/devis?prestation=reproduction" data-cta="calcul-arret">Joindre ce calcul à ma demande de devis</a>
+        <button type="button" class="btn btn-ghost" id="r-copier">Copier le calcul</button>
+      </div>
+      <p class="field-help calc-note">Estimation indicative, calculée dans votre navigateur : aucune donnée n’est envoyée.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const nombre = (id: string) => { const v = parseFloat($<HTMLInputElement>(id).value.replace(/\s/g, '').replace(',', '.')); return Number.isFinite(v) && v >= 0 ? v : null; };
+  const euros = (n: number) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+  const jours = (n: number) => `${n} jour${n > 1 ? 's' : ''}`;
+  let texte = '';
+
+  function calculer() {
+    const cj = nombre('c-jour'), jo = nombre('c-origine'), ja = nombre('c-atelier') ?? 7, prix = nombre('c-prix');
+    const ok = cj !== null && jo !== null;
+    $('r-vide').hidden = ok; $('r-chiffres').hidden = !ok; $('r-actions').hidden = !ok;
+    if (!ok) return;
+    const coutOrigine = cj! * jo!;
+    const coutAtelier = cj! * ja + (prix ?? 0);
+    const ecart = coutOrigine - coutAtelier;
+    $('r-origine').textContent = `${euros(coutOrigine)} (${jours(jo!)} d’arrêt)`;
+    $('r-atelier').textContent = `${euros(coutAtelier)} (${jours(ja)} d’arrêt${prix !== null ? ', pièce comprise' : ', hors prix de la pièce'})`;
+    $('r-ecart').textContent = ecart >= 0 ? `${euros(ecart)} économisés` : `${euros(-ecart)} de plus : l’attente de la pièce d’origine reste moins chère`;
+    texte = [
+      'Calcul du coût d’arrêt (kov-atelier.com) :',
+      `- Coût d’une journée d’arrêt : ${euros(cj!)}`,
+      `- Pièce d’origine : ${jours(jo!)} d’attente, soit ${euros(coutOrigine)}`,
+      `- Pièce refabriquée : ${jours(ja)} d’attente${prix !== null ? ` + ${euros(prix)} de pièce` : ''}, soit ${euros(coutAtelier)}`,
+      `- Différence : ${ecart >= 0 ? euros(ecart) + ' économisés' : euros(-ecart) + ' en faveur de la pièce d’origine'}`,
+    ].join('\n');
+    $<HTMLAnchorElement>('r-devis').href = `/devis?prestation=reproduction&note=${encodeURIComponent(texte + '\n\nLa pièce : ')}`;
+  }
+  $('calc').addEventListener('input', calculer);
+  $('calc').addEventListener('submit', (e) => e.preventDefault());
+  $('r-copier').addEventListener('click', async () => {
+    const b = $('r-copier');
+    try { await navigator.clipboard.writeText(texte); b.textContent = 'Calcul copié'; }
+    catch { b.textContent = 'Copie impossible'; }
+    setTimeout(() => { b.textContent = 'Copier le calcul'; }, 2200);
+  });
+  calculer();
+</script>

@@ -1582,3 +1582,15 @@ video[data-tourner] { cursor: grab; touch-action: pan-y; }
 .planche-cartouche span:first-child { border-left: 0; }
 .planche-cartouche b { color: var(--atelier); font-weight: 600; font-size: .64rem; letter-spacing: .04em; }
 @media (prefers-reduced-motion: reduce) { .planche-feuille img { clip-path: none; transition: none; } .planche-feuille::after { display: none; } }
+
+/* Calculateur du coût d'arrêt */
+.calc-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding-bottom: clamp(56px, 8vw, 110px); }
+.calc-resultat { position: sticky; top: 104px; }
+.calc-resultat dl { display: grid; gap: 6px; margin: 0 0 28px; }
+.calc-resultat dt { color: var(--text-2); font-size: .95rem; }
+.calc-resultat dd { margin: 0 0 14px; font-size: 1.35rem; font-weight: 650; letter-spacing: -0.015em; }
+.calc-resultat .calc-ecart-t { padding-top: 16px; border-top: 1px solid var(--line); }
+.calc-resultat .calc-ecart { font-size: clamp(1.8rem, 3.4vw, 2.6rem); color: var(--bleu-clair); letter-spacing: -0.03em; }
+.calc-vide { color: var(--text-2); font-size: 1.05rem; margin-bottom: 24px; }
+.calc-note { margin-top: 22px; }
+@media (max-width: 960px) { .calc-grid { grid-template-columns: 1fr; } .calc-resultat { position: static; } }

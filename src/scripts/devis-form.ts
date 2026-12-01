@@ -21,6 +21,10 @@ function initialiser(form: HTMLFormElement) {
   // Préselection depuis une page service : /devis?prestation=impression
   const pre = new URLSearchParams(location.search).get('prestation');
   if (pre) form.querySelector<HTMLInputElement>(`input[name="prestation"][value="${CSS.escape(pre)}"]`)?.click();
+  // Calcul du coût d'arrêt joint à la demande : /devis?note=… (texte brut, limité à la taille du champ).
+  const note = new URLSearchParams(location.search).get('note');
+  const desc = el<HTMLTextAreaElement>('description');
+  if (note && desc && !desc.value) desc.value = note.slice(0, desc.maxLength > 0 ? desc.maxLength : 5000);
 
   // Plusieurs prestations possibles ; « Je ne sais pas encore » exclut les autres choix (et inversement).
   const cases = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="prestation"]'));

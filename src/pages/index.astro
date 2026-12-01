@@ -45,7 +45,7 @@ const jsonLd = {
 
 // Uniquement des faits vérifiables (logiciels utilisés, technologies, méthode déjà décrite sur le site, boutique Cults3D publique).
 const ATOUTS = [
-  { icon: 'modelisation', titre: 'Les logiciels du métier', texte: 'SolidWorks et Shapr3D pour les pièces techniques, ZBrush et Blender pour les bustes et sculptures. Le fichier peut vous être remis en STEP pour vos propres outils.' },
+  { icon: 'modelisation', titre: 'Les logiciels du métier', texte: 'SolidWorks et Shapr3D pour les pièces techniques, ZBrush et Blender pour les bustes et sculptures. Si vous commandez la conception seule, le fichier vous est remis, en STEP si besoin pour vos propres outils.' },
   { icon: 'impression', titre: 'Résine et filament à l’atelier', texte: 'La résine pour les détails fins (figurines, bustes, petites pièces précises), le filament pour les pièces plus grandes et robustes (supports, boîtiers, gabarits).' },
   { icon: 'outils', titre: 'Le modèle validé avant impression', texte: 'Les cotes sont relevées sur la pièce d’origine ou d’après vos mesures, et le modèle 3D vous est montré avant fabrication.' },
   { icon: 'artistique', titre: 'Un niveau de détail que vous pouvez juger', texte: 'Des modèles de l’atelier sont vendus en fichiers STL sur Cults3D, consultables avant de commander.', lien: SITE.cultsUrl ? { url: SITE.cultsUrl, texte: 'Voir la boutique Cults3D' } : null },
@@ -95,6 +95,7 @@ const CAS = [
           {BESOINS.map((b) => <li><span><strong>{b.titre}</strong>{b.texte}</span></li>)}
         </ul>
         <p class="secteurs">Vos plans et fichiers peuvent être joints directement à la demande : STEP, STL, OBJ, 3MF, PDF ou photos.</p>
+        <p class="secteurs"><a class="link" href="/cout-arret-machine" data-cta="accueil-calcul">Machine à l’arrêt ? Calculez ce que l’attente de la pièce vous coûte</a></p>
       </div>
     </div>
     <div class="wrap cas">
