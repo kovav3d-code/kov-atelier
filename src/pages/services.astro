@@ -4,6 +4,8 @@ import Icon from '../components/Icon.astro';
 import CtaFinal from '../components/CtaFinal.astro';
 import { SERVICES } from '../config/services';
 import { SITE } from '../config/site';
+import { Image } from 'astro:assets';
+import planchePrototype from '../assets/realisations/grille-prototype-v2.png';
 const url = Astro.site!.toString();
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -43,9 +45,29 @@ const jsonLd = {
             ))}
           </div>
           {s.note && <p class="sd-note">{s.note}</p>}
+          {s.id === 'prototypage' && (
+            <figure class="planche" data-planche>
+              <div class="planche-feuille">
+                <Image src={planchePrototype} alt="Plan de conception d’une grille sur mesure, annoté « Prototype v2 » et « Custom part », signé Valera K" widths={[480, 936]} sizes="(max-width: 800px) 92vw, 560px" loading="lazy" />
+              </div>
+              <figcaption class="planche-cartouche">
+                <span><b>Pièce</b>Grille sur mesure</span>
+                <span><b>Indice</b>Prototype v2</span>
+                <span><b>Conception</b>Kov Atelier</span>
+              </figcaption>
+            </figure>
+          )}
         </div>
       </section>
     ))}
   </div>
+  <script is:inline>
+    // Planche de conception : le plan se « trace » de gauche à droite la première fois qu'il apparaît à l'écran
+    document.querySelectorAll('[data-planche]').forEach(function (p) {
+      if (!('IntersectionObserver' in window)) { p.classList.add('tracee'); return; }
+      var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { p.classList.add('tracee'); io.disconnect(); } }, { threshold: 0.35 });
+      io.observe(p);
+    });
+  </script>
   <CtaFinal titre="Vous ne savez pas quelle prestation choisir ?" texte="Décrivez simplement votre besoin : l’atelier vous oriente vers la solution adaptée." source="services-final" />
 </Base>
