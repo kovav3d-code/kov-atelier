@@ -20,6 +20,8 @@ const liste = limite ? choix.slice(0, limite) : choix;
     {categories.map((c) => <button class="filter" type="button" aria-pressed="false" data-filtre-modele={c}>{c}</button>)}
   </div>
 )}
+<div class="modeles-zone">
+<canvas class="modeles-pluie" aria-hidden="true"></canvas>
 <ul class="modeles-grille">
   {liste.map((m) => (
     <li class:list={["modele", { "modele--studio": m.studio }]} data-categorie={m.categorie}>
@@ -31,15 +33,43 @@ const liste = limite ? choix.slice(0, limite) : choix;
             <source src={m.video.mp4} type="video/mp4" />
           </video>
         )}
-        <span class="modele-badge" aria-hidden="true">{m.video ? '↔ 360°' : '360°'}</span>
       </div>
       <p class="modele-titre">{m.titre}</p>
       {m.legende && <p class="modele-legende">{m.legende}</p>}
     </li>
   ))}
 </ul>
+</div>
 <script is:inline type="module" src="/scripts/visionneuse-3d.js?v=2"></script>
 <script is:inline>
+  // Pluie de caractères vert émeraude, très discrète, derrière les modèles (ambiance « Matrix ») ; seulement visible à l'écran, coupée si animations réduites
+  (function () {
+    document.querySelectorAll('.modeles-pluie').forEach(function (cv) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var c = cv.getContext('2d'), P = 16, W = 0, H = 0, CO = [], vu = false, boucle = false, av = 0;
+      var GL = '01アイウカキクサシスタチツナニヌハヒフマミムヤユラリルワ0123456789XYZ<>=+*';
+      function taille() {
+        var r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+        W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); c.setTransform(d, 0, 0, d, 0, 0);
+        c.font = '600 ' + (P - 3) + 'px ui-monospace, Menlo, Consolas, monospace'; c.textAlign = 'center';
+        CO = []; for (var i = 0; i < Math.floor(W / P); i++) CO.push({ y: -Math.random() * H, v: 30 + Math.random() * 60, k: -1 });
+      }
+      function pas(t) {
+        var dt = Math.min(64, t - av) / 1000; av = t;
+        if (!vu || document.hidden) { boucle = false; return; }
+        c.globalCompositeOperation = 'destination-out'; c.fillStyle = 'rgba(0,0,0,' + (1 - Math.pow(0.15, dt)).toFixed(3) + ')'; c.fillRect(0, 0, W, H);
+        c.globalCompositeOperation = 'source-over';
+        for (var i = 0; i < CO.length; i++) {
+          var o = CO[i]; o.y += o.v * dt; var k = Math.floor(o.y / P);
+          if (k !== o.k && o.y > 0) { o.k = k; c.fillStyle = Math.random() < 0.12 ? 'rgba(190,255,225,.7)' : 'rgba(92,242,180,.5)'; c.fillText(GL[Math.floor(Math.random() * GL.length)], i * P + P / 2, k * P + P); }
+          if (o.y > H + P * 4) { o.y = -Math.random() * H * 0.5; o.v = 30 + Math.random() * 60; o.k = -1; }
+        }
+        requestAnimationFrame(pas);
+      }
+      taille(); addEventListener('resize', taille);
+      new IntersectionObserver(function (e) { vu = e[0].isIntersecting; if (vu && !boucle) { boucle = true; av = performance.now(); requestAnimationFrame(pas); } }).observe(cv);
+    });
+  })();
   document.querySelectorAll('[data-filtre-modele]').forEach((b, _, tous) => b.addEventListener('click', () => {
     tous.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     const f = b.dataset.filtreModele;
