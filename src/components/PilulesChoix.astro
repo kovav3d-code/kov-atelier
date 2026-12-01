@@ -38,7 +38,7 @@ const PILULES = [
     var el = document.querySelector('.pil-h1-texte'); if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var TEXTES = [['Nos réalisations', ''], ['Наши работы', 'ru']], n = 0, GL = 'アイウカキクサシスタチツナニヌハヒフマミムヤユラリルワ0123456789ЖЗИЛФЦЧШЩЯ';
     function vers(k) {
-      var cible = TEXTES[k][0], depart = el.textContent, L = Math.max(cible.length, depart.length), t0 = performance.now(), D = 1100;
+      var cible = TEXTES[k][0], depart = el.textContent, L = Math.max(cible.length, depart.length), t0 = performance.now(), D = 420;
       (function pas(t) {
         var p = Math.min(1, (t - t0) / D), out = '';
         for (var i = 0; i < L; i++) {
