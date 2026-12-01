@@ -77,11 +77,12 @@ const PILULES = [
     // Le sélecteur apparaît aussi quand on fait défiler sous l'en-tête, et suit la section à l'écran
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (e) { if (!e[0].isIntersecting && scrollY > 200) montrerDock(document.querySelector('.pil-dock-lien.est-actif') ? document.querySelector('.pil-dock-lien.est-actif').dataset.pilule : 'rouge'); }).observe(haut);
-      var vues = {};
-      ['en-vrai', 'modeles-3d'].forEach(function (id) {
-        var s = document.getElementById(id); if (!s) return;
-        new IntersectionObserver(function (e) { vues[id] = e[0].isIntersecting; if (!dock.hidden) actif(vues['modeles-3d'] ? 'rouge' : vues['en-vrai'] ? 'bleu' : (document.querySelector('.pil-dock-lien.est-actif') || {}).dataset ? document.querySelector('.pil-dock-lien.est-actif').dataset.pilule : 'rouge'); }, { rootMargin: '-45% 0px -45% 0px' }).observe(s);
-      });
     }
+    // La gélule active suit la section à l'écran (les photos viennent après les modèles 3D)
+    var vrai = document.getElementById('en-vrai'), attente = false;
+    addEventListener('scroll', function () {
+      if (dock.hidden || attente) return; attente = true;
+      requestAnimationFrame(function () { attente = false; if (vrai) actif(vrai.getBoundingClientRect().top < innerHeight * 0.5 ? 'bleu' : 'rouge'); });
+    }, { passive: true });
   })();
 </script>

@@ -1634,7 +1634,7 @@ html.grand-ouvert { overflow: hidden; }
 .pil-lien.part { opacity: 0; transform: scale(.85); transition-delay: .25s; }
 .pil-dock { position: fixed; right: 14px; top: 50%; z-index: 40; display: flex; flex-direction: column; gap: 6px; transform: translateY(-50%); }
 .pil-dock[hidden] { display: none; }
-.pil-dock-lien { position: relative; display: block; width: 64px; height: 64px; opacity: .45; transition: opacity .3s ease, transform .3s ease; }
+.pil-dock-lien { position: relative; display: block; width: 78px; height: 78px; opacity: .45; transition: opacity .3s ease, transform .3s ease; }
 .pil-dock-lien.est-actif { opacity: 1; transform: scale(1.08); }
 .pil-dock-lien:hover { opacity: 1; }
 .pil-dock-lien.arrive video { animation: pil-arrive .7s ease both; }
