@@ -1644,3 +1644,8 @@ html.grand-ouvert { overflow: hidden; }
 html.pil-dock-visible .nav-imp { display: none !important; }
 @media (max-width: 719px) { .pil-dock { top: auto; bottom: 96px; right: 8px; transform: none; } .pil-dock-lien { width: 52px; height: 52px; } }
 @media (prefers-reduced-motion: reduce) { .pil-lien, .pil-dock-lien, .pil-lien video { transition: none; } .pil-dock-lien.arrive video { animation: none; } }
+
+/* Réalisations : titre qui alterne avec sa version russe, écriture type terminal vert émeraude pendant la version russe */
+.pil-h1 { min-height: 1.2em; }
+.pil-h1-texte { display: inline-block; transition: color .4s ease, text-shadow .4s ease, letter-spacing .4s ease; }
+.pil-h1-texte.est-ru { font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; color: #5CF2B4; text-shadow: 0 0 14px rgba(24, 201, 135, .45); letter-spacing: .02em; }

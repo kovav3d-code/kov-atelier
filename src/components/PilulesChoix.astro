@@ -10,7 +10,7 @@ const PILULES = [
 ];
 ---
 <div class="pil">
-  <h1>Nos réalisations</h1>
+  <h1 class="pil-h1" aria-label="Nos réalisations"><span class="pil-h1-texte" aria-hidden="true">Nos réalisations</span></h1>
   <p class="lead">Les modèles 3D conçus à l’atelier, puis les pièces bien réelles qui en sortent. Choisissez votre gélule.</p>
   <nav class="pil-choix" aria-label="Sections de la page">
     {PILULES.map((p) => (
@@ -32,6 +32,27 @@ const PILULES = [
   ))}
 </nav>
 <script is:inline>
+  // Titre : alterne en boucle entre « Nos réalisations » et son équivalent russe « Наши работы »,
+  // les lettres se brouillent en caractères verts avant de se fixer (façon Matrix). Fixe si animations réduites.
+  (function () {
+    var el = document.querySelector('.pil-h1-texte'); if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var TEXTES = [['Nos réalisations', ''], ['Наши работы', 'ru']], n = 0, GL = 'アイウカキクサシスタチツナニヌハヒフマミムヤユラリルワ0123456789ЖЗИЛФЦЧШЩЯ';
+    function vers(k) {
+      var cible = TEXTES[k][0], depart = el.textContent, L = Math.max(cible.length, depart.length), t0 = performance.now(), D = 1100;
+      el.classList.toggle('est-ru', TEXTES[k][1] === 'ru');
+      (function pas(t) {
+        var p = Math.min(1, (t - t0) / D), out = '';
+        for (var i = 0; i < L; i++) {
+          var fixe = p > (i / L) * 0.7 + 0.3;              // les lettres se fixent de gauche à droite
+          var ch = cible[i] || '';
+          out += fixe ? ch : (ch === ' ' ? ' ' : (p < 0.15 && depart[i] ? depart[i] : GL[(Math.random() * GL.length) | 0]));
+        }
+        el.textContent = out;
+        if (p < 1) requestAnimationFrame(pas); else el.textContent = cible;
+      })(t0);
+    }
+    setInterval(function () { if (document.hidden) return; n = (n + 1) % TEXTES.length; vers(n); }, 4200);
+  })();
   (function () {
     var dock = document.querySelector('.pil-dock'), haut = document.querySelector('.pil');
     if (!dock || !haut) return;
