@@ -1,0 +1,87 @@
+---
+// En-tête de la page Réalisations : deux gélules qui tournent en flottant.
+// Bleue → photos et vidéos de l'atelier ; rouge → modèles 3D.
+// Au clic, la page descend à la section choisie et les gélules « se téléportent » (dissolution en caractères verts,
+// discrète) dans un petit sélecteur fixé à droite de l'écran, pour passer de l'une à l'autre à tout moment.
+// Sans animation si l'utilisateur limite les animations.
+const PILULES = [
+  { id: 'bleu', cible: '#en-vrai', titre: 'Photos de l’atelier', sous: 'Les pièces en vrai' },
+  { id: 'rouge', cible: '#modeles-3d', titre: 'Modèles 3D', sous: 'Conçus à l’atelier, en rotation' },
+];
+---
+<div class="pil">
+  <h1>Nos réalisations</h1>
+  <p class="lead">Les modèles 3D conçus à l’atelier, puis les pièces bien réelles qui en sortent. Choisissez votre gélule.</p>
+  <nav class="pil-choix" aria-label="Sections de la page">
+    {PILULES.map((p) => (
+      <a class={`pil-lien pil-${p.id}`} href={p.cible} data-pilule={p.id}>
+        <span class="pil-video"><video muted loop playsinline autoplay preload="auto" poster={`/videos/pilules/pilule-${p.id}.jpg`} aria-hidden="true"><source src={`/videos/pilules/pilule-${p.id}.mp4`} type="video/mp4" /></video><canvas class="pil-glyphes" aria-hidden="true"></canvas></span>
+        <span class="pil-titre">{p.titre}</span>
+        <span class="pil-sous">{p.sous}</span>
+      </a>
+    ))}
+  </nav>
+</div>
+<nav class="pil-dock" aria-label="Changer de section" hidden>
+  {PILULES.map((p) => (
+    <a class={`pil-dock-lien pil-${p.id}`} href={p.cible} data-pilule={p.id} title={p.titre} aria-label={p.titre}>
+      <video muted loop playsinline preload="metadata" poster={`/videos/pilules/pilule-${p.id}.jpg`} aria-hidden="true"><source src={`/videos/pilules/pilule-${p.id}.mp4`} type="video/mp4" /></video>
+      <canvas class="pil-glyphes" aria-hidden="true"></canvas>
+      <span class="pil-dock-nom">{p.titre}</span>
+    </a>
+  ))}
+</nav>
+<script is:inline>
+  (function () {
+    var dock = document.querySelector('.pil-dock'), haut = document.querySelector('.pil');
+    if (!dock || !haut) return;
+    var reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var GL = '01アイウカキクサシスタチツナニヌハヒフマミムヤユラリルワ';
+    // Dissolution / apparition en caractères verts sur la zone d'une gélule (≈ 0,7 s)
+    function glyphes(cv, sens) {
+      if (reduit || !cv) return;
+      var r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), c = cv.getContext('2d');
+      cv.width = r.width * d; cv.height = r.height * d; c.setTransform(d, 0, 0, d, 0, 0);
+      var P = Math.max(8, r.width / 9), cols = Math.ceil(r.width / P), t0 = performance.now(), D = 700;
+      c.font = '600 ' + (P - 1) + 'px ui-monospace, Menlo, monospace'; c.textAlign = 'center';
+      (function pas(t) {
+        var k = Math.min(1, (t - t0) / D); c.clearRect(0, 0, r.width, r.height);
+        for (var i = 0; i < cols; i++) for (var j = 0; j * P < r.height; j++) {
+          var seuil = (Math.sin(i * 12.9 + j * 78.2) * 43758.5) % 1; if (seuil < 0) seuil += 1;
+          var vis = sens === 'part' ? (k > seuil * 0.6 && k < seuil * 0.6 + 0.4) : (k > seuil * 0.6 && k < seuil * 0.6 + 0.4);
+          if (!vis) continue;
+          c.fillStyle = Math.random() < 0.15 ? 'rgba(190,255,225,.9)' : 'rgba(92,242,180,.7)';
+          c.fillText(GL[(Math.random() * GL.length) | 0], i * P + P / 2, j * P + P);
+        }
+        if (k < 1) requestAnimationFrame(pas); else c.clearRect(0, 0, r.width, r.height);
+      })(t0);
+    }
+    function actif(id) { document.querySelectorAll('[data-pilule]').forEach(function (a) { a.classList.toggle('est-actif', a.dataset.pilule === id); }); }
+    function montrerDock(id) {
+      if (!dock.hidden) { actif(id); return; }
+      dock.hidden = false; document.documentElement.classList.add('pil-dock-visible');
+      dock.querySelectorAll('video').forEach(function (v) { v.play().catch(function () {}); });
+      dock.querySelectorAll('.pil-dock-lien').forEach(function (a) { a.classList.add('arrive'); glyphes(a.querySelector('.pil-glyphes'), 'arrive'); });
+      setTimeout(function () { dock.querySelectorAll('.pil-dock-lien').forEach(function (a) { a.classList.remove('arrive'); }); }, 750);
+      actif(id);
+    }
+    // Clic sur une grande gélule : elle se dissout, le sélecteur apparaît à droite, la page descend
+    haut.querySelectorAll('.pil-lien').forEach(function (a) {
+      a.addEventListener('click', function () {
+        haut.querySelectorAll('.pil-lien').forEach(function (b) { b.classList.add('part'); glyphes(b.querySelector('.pil-glyphes'), 'part'); });
+        montrerDock(a.dataset.pilule);
+        setTimeout(function () { haut.querySelectorAll('.pil-lien').forEach(function (b) { b.classList.remove('part'); }); }, 1400);
+      });
+    });
+    dock.querySelectorAll('.pil-dock-lien').forEach(function (a) { a.addEventListener('click', function () { actif(a.dataset.pilule); glyphes(a.querySelector('.pil-glyphes'), 'arrive'); }); });
+    // Le sélecteur apparaît aussi quand on fait défiler sous l'en-tête, et suit la section à l'écran
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { if (!e[0].isIntersecting && scrollY > 200) montrerDock(document.querySelector('.pil-dock-lien.est-actif') ? document.querySelector('.pil-dock-lien.est-actif').dataset.pilule : 'rouge'); }).observe(haut);
+      var vues = {};
+      ['en-vrai', 'modeles-3d'].forEach(function (id) {
+        var s = document.getElementById(id); if (!s) return;
+        new IntersectionObserver(function (e) { vues[id] = e[0].isIntersecting; if (!dock.hidden) actif(vues['modeles-3d'] ? 'rouge' : vues['en-vrai'] ? 'bleu' : (document.querySelector('.pil-dock-lien.est-actif') || {}).dataset ? document.querySelector('.pil-dock-lien.est-actif').dataset.pilule : 'rouge'); }, { rootMargin: '-45% 0px -45% 0px' }).observe(s);
+      });
+    }
+  })();
+</script>

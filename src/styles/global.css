@@ -1618,3 +1618,29 @@ video[data-tourner] { cursor: grab; touch-action: pan-y; }
 html.grand-ouvert { overflow: hidden; }
 @media (max-width: 719px) { .grand { grid-template-columns: 44px 1fr 44px; } .grand-nav { width: 40px; height: 40px; } .grand-scene { width: min(70vh, 84vw); } }
 @media (prefers-reduced-motion: reduce) { .grand[open], .grand::backdrop { animation: none; } }
+
+/* Réalisations : choix par gélule (bleue = photos, rouge = modèles 3D), puis sélecteur fixé à droite */
+.page-head--pilules { text-align: center; }
+.pil .lead { margin-inline: auto; max-width: 40em; }
+.pil-choix { display: flex; justify-content: center; gap: clamp(24px, 6vw, 96px); margin-top: clamp(24px, 4vw, 44px); }
+.pil-lien { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--text); transition: opacity .45s ease, transform .45s ease; }
+.pil-video { position: relative; display: block; width: clamp(150px, 20vw, 240px); aspect-ratio: 1; }
+.pil-video video, .pil-video canvas, .pil-dock-lien video, .pil-dock-lien canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.pil-video video, .pil-dock-lien video { -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); transition: transform .35s ease, filter .35s ease; }
+.pil-glyphes { pointer-events: none; }
+.pil-lien:hover video, .pil-lien:focus-visible video { transform: scale(1.06); filter: brightness(1.12); }
+.pil-titre { margin-top: 6px; font-weight: 600; font-size: 1.05rem; }
+.pil-sous { color: var(--text-2); font-size: .88rem; }
+.pil-lien.part { opacity: 0; transform: scale(.85); transition-delay: .25s; }
+.pil-dock { position: fixed; right: 14px; top: 50%; z-index: 40; display: flex; flex-direction: column; gap: 6px; transform: translateY(-50%); }
+.pil-dock[hidden] { display: none; }
+.pil-dock-lien { position: relative; display: block; width: 64px; height: 64px; opacity: .45; transition: opacity .3s ease, transform .3s ease; }
+.pil-dock-lien.est-actif { opacity: 1; transform: scale(1.08); }
+.pil-dock-lien:hover { opacity: 1; }
+.pil-dock-lien.arrive video { animation: pil-arrive .7s ease both; }
+@keyframes pil-arrive { from { opacity: 0; filter: brightness(2) saturate(.3); } }
+.pil-dock-nom { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); margin-right: 4px; padding: 3px 9px; border-radius: 999px; background: rgba(32, 37, 43, .85); font-size: .8rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.pil-dock-lien:hover .pil-dock-nom, .pil-dock-lien:focus-visible .pil-dock-nom { opacity: 1; }
+html.pil-dock-visible .nav-imp { display: none !important; }
+@media (max-width: 719px) { .pil-dock { top: auto; bottom: 96px; right: 8px; transform: none; } .pil-dock-lien { width: 52px; height: 52px; } }
+@media (prefers-reduced-motion: reduce) { .pil-lien, .pil-dock-lien, .pil-lien video { transition: none; } .pil-dock-lien.arrive video { animation: none; } }
