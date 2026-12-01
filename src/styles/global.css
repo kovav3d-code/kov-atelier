@@ -1556,8 +1556,8 @@ video[data-tourner] { cursor: grab; touch-action: pan-y; }
 /* aucun bord de vignette visible : la vidéo s'éteint en cercle et se fond (mode « éclaircir ») dans la page et la pluie de caractères */
 .modele--studio .modele-scene video { -webkit-mask-image: radial-gradient(closest-side, #000 68%, transparent 100%); mask-image: radial-gradient(closest-side, #000 68%, transparent 100%); }
 /* Ambiance « Matrix » : pluie de caractères discrète derrière les modèles flottants */
-.modeles-zone { position: relative; isolation: isolate; }
-.modeles-pluie { position: absolute; inset: -40px 0; width: 100%; height: calc(100% + 80px); z-index: -1; pointer-events: none; opacity: .28;
+.modeles-zone { position: relative; }   /* pas d’isolation : le mode « éclaircir » des vidéos doit voir la page derrière */
+.modeles-pluie { position: absolute; inset: -40px 0; width: 100%; height: calc(100% + 80px); z-index: -1; pointer-events: none; opacity: .5;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); }
 .modele--studio .modele-scene video { mix-blend-mode: lighten; }
 /* Réalisations, bustes : fragment de bronze qui tourne en flottant (vidéo sur fond noir fondue dans la page) */
