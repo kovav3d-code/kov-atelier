@@ -167,7 +167,7 @@ const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${
     function mesurer() {
       // défilement de la scène : environ 1,6 hauteur d'écran (espace .hm-ralenti ajouté avant la tête)
       ral.style.height = '0px'; mesurer2(); var D0 = FIN - DEB;
-      ral.style.height = Math.max(0, Math.round(1.6 * innerHeight - D0)) + 'px'; mesurer2();
+      ral.style.height = Math.max(0, Math.round(1.9 * innerHeight - D0)) + 'px'; mesurer2();
       placerRecits();
     }
     // Textes des étapes : à droite de la scène s'il reste assez de place à côté du masque, sinon en bas de l'écran
