@@ -1553,12 +1553,9 @@ video[data-tourner] { cursor: grab; touch-action: pan-y; }
 
 /* Modèles 3D : rendus sur la couleur exacte du site, sans cadre, bords adoucis pour se fondre dans la page */
 .modele--studio .modele-scene { background: transparent; box-shadow: none; border-radius: 0; overflow: visible; }
-.modele--studio .modele-scene video {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
-  mask-composite: intersect;
-}
+.modele--studio .modele-scene::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to right, #20252B, transparent 6%, transparent 94%, #20252B), linear-gradient(to bottom, #20252B, transparent 6%, transparent 94%, #20252B); }
+.modele--studio .modele-badge { z-index: 1; }
 /* Réalisations, bustes : fragment de bronze qui tourne en flottant (vidéo sur fond noir fondue dans la page) */
 .bustes-grille--fragment { grid-template-columns: minmax(0, 300px) minmax(0, 1fr) minmax(0, 340px); }
 .bustes-fragment { margin: 0; }

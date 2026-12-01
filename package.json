@@ -5,6 +5,7 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/medias-distants.mjs",
     "build": "astro build",
     "preview:cf": "wrangler pages dev dist",
     "db:init:local": "wrangler d1 execute kov-atelier --local --file=schema.sql",
