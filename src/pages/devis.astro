@@ -26,7 +26,12 @@ const accept = FICHIERS.extensions.map((e) => `.${e}`).join(',');
             <li>Vous recevez un devis détaillé.</li>
           </ol>
         </div>
-        <p class="aside-note">Pas encore de fichier ? Une description ou une photo suffit pour démarrer.</p>
+        <ul class="aside-rassure">
+          <li><strong>Pas de plan ni de fichier ?</strong> Une photo, un croquis ou quelques mots suffisent.</li>
+          <li><strong>Aucune idée du budget ?</strong> Choisissez « Je ne sais pas encore » : le prix est fixé dans le devis, avant toute fabrication.</li>
+          <li><strong>Une seule pièce ?</strong> C’est bienvenu, à partir de 30 € de commande hors livraison.</li>
+          <li><strong>Peur que ça ne s’adapte pas ?</strong> Le modèle 3D vous est montré avant impression.</li>
+        </ul>
         <p class="aside-appel">Vous préférez en parler ? <button type="button" class="aside-appel-lien" data-mode="rappel">Choisir un créneau d’appel</button>{telLien && <> ou <a href={`tel:${telLien}`}>appeler directement</a></>}.</p>
       </aside>
 

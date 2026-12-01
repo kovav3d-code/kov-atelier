@@ -14,6 +14,10 @@ const photoBoitier = 'https://d8j0ntlcm91z4.cloudfront.net/user_3LwXxOiw3C1vCvRz
 import photoContenant from '../assets/realisations/gourde-situation.jpg';
 import { SITE } from '../config/site';
 import { SERVICES } from '../config/services';
+import { FAQ } from '../config/faq';
+
+// Freins les plus fréquents (peur du prix, pas de plan, pièce cassée, une seule pièce…), traités juste avant l'appel final.
+const OBJECTIONS = FAQ.filter((f) => f.accueil);
 
 
 // Données structurées : uniquement des informations vérifiées (les champs non confirmés sont omis).
@@ -48,9 +52,10 @@ const ATOUTS = [
 ] as const;
 
 const BESOINS = [
-  { titre: 'Pièce obsolète ou introuvable', texte: 'Remodélisée d’après l’original ou des photos, puis refabriquée.' },
+  { titre: 'Pièce obsolète ou introuvable', texte: 'Pièce de machine, d’appareil ou de véhicule ancien : remodélisée d’après l’original (même cassé) ou des photos, puis refabriquée.' },
   { titre: 'Gabarits, supports et outillages', texte: 'Pour faciliter un montage, un contrôle ou un rangement.' },
-  { titre: 'Prototype avant fabrication', texte: 'Valider une forme ou un assemblage avant d’investir.' },
+  { titre: 'Prototype avant fabrication', texte: 'Valider une forme ou un assemblage avant de payer un moule ou de lancer une série.' },
+  { titre: 'Petite série', texte: 'Plusieurs exemplaires d’une même pièce, sans moule à payer.' },
   { titre: 'Boîtier ou carter sur mesure', texte: 'Adapté à vos composants et à l’encombrement disponible.' },
   { titre: 'Fichier 3D à reprendre', texte: 'Correction, modification ou adaptation d’un modèle existant.' },
 ];
@@ -163,10 +168,28 @@ const CAS = [
   </section>
 
 
+  <section class="section section--alt" id="questions" aria-labelledby="t-questions">
+    <div class="wrap faq-grid">
+      <div class="section-head">
+        <h2 id="t-questions">Les questions qu’on n’ose pas toujours poser</h2>
+        <p>Pas de plan, pas d’idée du prix, une seule pièce à faire : c’est un point de départ tout à fait normal.</p>
+        <p><a class="link" href="/comment-ca-marche#t-faq" data-cta="accueil-faq">Toutes les questions</a></p>
+      </div>
+      <div class="faq">
+        {OBJECTIONS.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.r}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="cta-final" aria-labelledby="t-cta">
     <div class="wrap">
       <h2 id="t-cta">Une pièce à créer, à reproduire ou à améliorer ?</h2>
-      <p>Une photo ou quelques mots suffisent pour commencer : le questionnaire tient en deux questions.</p>
+      <p>Une photo ou quelques mots suffisent pour commencer, même sans plan ni budget précis : le questionnaire tient en deux questions.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="/devis" data-cta="final">Demander un devis</a>
         <a class="btn btn-ghost" href="/services">Voir les services</a>
@@ -184,6 +207,7 @@ const CAS = [
       '#realisations .section-head', '#realisations .modele', '#realisations .sous-titre-real', '#realisations .atelier-bande li',
       '#methode .section-head', '#methode .step',
       '#atelier .section-head', '#atelier .atout',
+      '#questions .section-head', '#questions details',
       '.cta-final h2', '.cta-final p', '.cta-final .hero-actions',
     ];
     const vus = new IntersectionObserver((entrees) => {
