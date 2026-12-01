@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { MODELES as TOUS } from '../config/galerie';
 // N'affiche que les modèles dont la vidéo ou le fichier est bien présent dans public/ (vérifié au build).
-const present = (u?: string) => !!u && fs.existsSync(path.join(process.cwd(), 'public', u));
+const present = (u?: string) => !!u && fs.existsSync(path.join(process.cwd(), 'public', u.split('?')[0]));
 const MODELES = TOUS.filter((m) => present(m.fichier) || present(m.video?.mp4));
 interface Props { limite?: number; filtres?: boolean; ids?: string[] }
 const { limite, filtres = false, ids } = Astro.props;
