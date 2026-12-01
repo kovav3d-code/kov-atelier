@@ -96,7 +96,14 @@ if (cadres.length && webglDispo()) {
 }
 
 // Vidéos de rotation 360° : lecture seulement quand elles sont visibles.
+// Version allégée (connexion lente) : rien ne se télécharge d'avance, la vidéo démarre seulement quand on la touche.
+const leger = document.documentElement.classList.contains('leger');
 document.querySelectorAll('video[data-boucle]').forEach((v) => {
+  if (leger) {
+    v.preload = 'none'; v.closest('.modele-scene, figure')?.classList.add('a-toucher');
+    v.addEventListener('pointerup', () => { if (v.paused) v.play().catch(() => {}); }, { once: true });
+    return;
+  }
   if (reduit) return;
   new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.3 }).observe(v);
 });

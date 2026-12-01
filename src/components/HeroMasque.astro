@@ -89,6 +89,7 @@ const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${
   {actif && (
     <div class="hm-piste" aria-hidden="true">
       <div class="hm-scene" data-dossier={DOSSIER} data-n={N} data-cadre={G.cadre.join(',')} data-m0={G.m0.join(',')} data-cadre-p={P.cadre.join(',')} data-m0-p={P.m0.join(',')}>
+        <span class="hm-chargement" aria-hidden="true"><span>Chargement de l’animation</span></span>
         <canvas class="hm-matrice"></canvas>
         <div class="hm-zone">
           <span class="hm-brume">{[0, 1, 2, 3, 4, 5].map((i) => <span style={`--i:${i}`}></span>)}</span>
@@ -110,7 +111,8 @@ const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${
     if (!sc) return;
     var hero = sc.closest('.hm'), piste = sc.parentElement, cv = sc.querySelector('.hm-canvas'), zone = sc.querySelector('.hm-zone');
     var allumee = zone.querySelector('.hm-tete-allumee'), cale = hero.querySelector('.hm-cale'), place = hero.querySelector('.hm-place'), ral = hero.querySelector('.hm-ralenti');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { hero.classList.add('hm-reduit'); return; }
+    // Animations réduites ou connexion lente / économie de données : la tête masquée en image fixe, rien à télécharger de plus
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('leger')) { hero.classList.add('hm-reduit'); return; }
     var tel = innerWidth < 800, cx = cv.getContext('2d'), n = +sc.dataset.n, dos = sc.dataset.dossier + (tel ? 'petit/' : 'grand/');
     var CAD = (tel ? sc.dataset.cadreP : sc.dataset.cadre).split(',').map(Number), M0 = (tel ? sc.dataset.m0P : sc.dataset.m0).split(',').map(Number);
     var BITMAP = !!window.createImageBitmap, TETE = Math.ceil(0.88 * (n - 1));
@@ -118,7 +120,10 @@ const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${
     // ---- Images : chaque image est une vignette placée dans le cadre (vignettes.json) ----
     var V = null, blobs = [], src = [], enCours = [];
     function nom(i) { return dos + 'm' + ('00' + i).slice(-3) + '.webp'; }
+    var nbCharge = 0, barre = sc.querySelector('.hm-chargement');
+    function compte() { nbCharge++; if (barre) { barre.style.setProperty('--charge', (nbCharge / n).toFixed(3)); if (nbCharge >= n) barre.classList.add('fini'); } }
     function charger(i, cb) {
+      var cb0 = cb; cb = function () { compte(); if (cb0) cb0(); };
       if (BITMAP) fetch(nom(i)).then(function (r) { return r.blob(); }).then(function (b) { blobs[i] = b; fenetre(); if (cb) cb(); }, function () { if (cb) cb(); });
       else { var im = new Image(); im.onload = function () { src[i] = im; forcer = true; demander(); if (cb) cb(); }; im.onerror = function () { if (cb) cb(); }; im.src = nom(i); }
     }

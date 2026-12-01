@@ -15,7 +15,7 @@ const PILULES = [
   <nav class="pil-choix" aria-label="Sections de la page">
     {PILULES.map((p) => (
       <a class={`pil-lien pil-${p.id}`} href={p.cible} data-pilule={p.id}>
-        <span class="pil-video"><video muted loop playsinline autoplay preload="auto" poster={`/videos/pilules/pilule-${p.id}.jpg`} aria-hidden="true"><source src={`/videos/pilules/pilule-${p.id}.mp4`} type="video/mp4" /></video><canvas class="pil-glyphes" aria-hidden="true"></canvas></span>
+        <span class="pil-video"><video muted loop playsinline autoplay preload="auto" data-pilule-video poster={`/videos/pilules/pilule-${p.id}.jpg`} aria-hidden="true"><source src={`/videos/pilules/pilule-${p.id}.mp4`} type="video/mp4" /></video><canvas class="pil-glyphes" aria-hidden="true"></canvas></span>
         <span class="pil-titre">{p.titre}</span>
         <span class="pil-sous">{p.sous}</span>
       </a>
@@ -32,6 +32,8 @@ const PILULES = [
   ))}
 </nav>
 <script is:inline>
+  // Version allégée : les gélules restent en image fixe (pas de téléchargement de vidéo)
+  if (document.documentElement.classList.contains('leger')) document.querySelectorAll('video[data-pilule-video], .pil-dock video').forEach(function (v) { v.removeAttribute('autoplay'); v.preload = 'none'; v.pause(); });
   // Titre : alterne en boucle entre « Nos réalisations » et son équivalent russe « Наши работы »,
   // les lettres se brouillent en caractères verts avant de se fixer (façon Matrix). Fixe si animations réduites.
   (function () {

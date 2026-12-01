@@ -42,6 +42,10 @@ const donnees = [...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Version allégée : économie de données activée ou connexion lente → pas de vidéos ni d'animation lourde au chargement
+      (function () { try { var c = navigator.connection || {}; if (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '') || matchMedia('(prefers-reduced-data: reduce)').matches) document.documentElement.classList.add('leger'); } catch (e) {} })();
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
