@@ -24,7 +24,7 @@ const liste = limite ? choix.slice(0, limite) : choix;
 <canvas class="modeles-pluie" aria-hidden="true"></canvas>
 <ul class="modeles-grille">
   {liste.map((m) => (
-    <li class:list={["modele", { "modele--studio": m.studio }]} data-categorie={m.categorie}>
+    <li class:list={["modele", { "modele--studio": m.studio }]} data-categorie={m.categorie} data-grand={m.video?.mp4} data-poster={m.video?.poster} data-titre={m.titre} data-legende={m.legende} data-alt={m.alt} tabindex={m.video ? 0 : undefined} role={m.video ? 'button' : undefined} aria-label={m.video ? `Voir en grand : ${m.titre}` : undefined}>
       <div class="modele-scene">
         {m.fichier ? (
           <div class="modele-canvas" data-modele-3d data-fichier={m.fichier} data-couleur={m.couleur} role="img" aria-label={m.alt}></div>
@@ -40,7 +40,44 @@ const liste = limite ? choix.slice(0, limite) : choix;
   ))}
 </ul>
 </div>
-<script is:inline type="module" src="/scripts/visionneuse-3d.js?v=2"></script>
+<dialog class="grand" id="grand-modele" aria-labelledby="grand-titre">
+  <button class="grand-fermer" type="button" aria-label="Fermer" data-grand-action="fermer">×</button>
+  <button class="grand-nav grand-prec" type="button" aria-label="Modèle précédent" data-grand-action="prec">‹</button>
+  <div class="grand-scene">
+    <video data-tourner muted loop playsinline preload="auto"></video>
+  </div>
+  <button class="grand-nav grand-suiv" type="button" aria-label="Modèle suivant" data-grand-action="suiv">›</button>
+  <div class="grand-texte"><p class="grand-titre" id="grand-titre"></p><p class="grand-legende"></p><p class="grand-aide">Glissez pour faire tourner</p></div>
+</dialog>
+<script is:inline type="module" src="/scripts/visionneuse-3d.js?v=3"></script>
+<script is:inline>
+  // Visionneuse en grand : clic sur un modèle, la page passe en flou derrière ; glisser pour tourner, flèches ou clavier pour changer, Échap pour fermer
+  (function () {
+    var dlg = document.getElementById('grand-modele'); if (!dlg || !dlg.showModal) return;
+    var v = dlg.querySelector('video'), titre = dlg.querySelector('.grand-titre'), leg = dlg.querySelector('.grand-legende');
+    var cartes = function () { return [].slice.call(document.querySelectorAll('.modele[data-grand]')).filter(function (c) { return !c.hidden; }); };
+    var i = 0, x0 = 0;
+    function montrer(k) {
+      var l = cartes(); if (!l.length) return; i = (k + l.length) % l.length; var c = l[i];
+      v.poster = c.dataset.poster || ''; v.src = c.dataset.grand; v.setAttribute('aria-label', c.dataset.alt || '');
+      titre.textContent = c.dataset.titre || ''; leg.textContent = c.dataset.legende || '';
+      v.play().catch(function () {});
+    }
+    function ouvrir(c) { i = cartes().indexOf(c); montrer(i); dlg.showModal(); document.documentElement.classList.add('grand-ouvert'); }
+    dlg.addEventListener('close', function () { v.pause(); v.removeAttribute('src'); v.load(); document.documentElement.classList.remove('grand-ouvert'); });
+    document.querySelectorAll('.modele[data-grand]').forEach(function (c) {
+      c.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+      c.addEventListener('click', function (e) { if (Math.abs(e.clientX - x0) > 6) return; ouvrir(c); });   // un glisser pour tourner n'ouvre pas la visionneuse
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(c); } });
+    });
+    dlg.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-grand-action]');
+      if (a) { var t = a.dataset.grandAction; if (t === 'fermer') dlg.close(); else montrer(i + (t === 'suiv' ? 1 : -1)); return; }
+      if (e.target === dlg) dlg.close();   // clic à côté du modèle
+    });
+    dlg.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') montrer(i + 1); if (e.key === 'ArrowLeft') montrer(i - 1); });
+  })();
+</script>
 <script is:inline>
   // Pluie de caractères vert émeraude, très discrète, derrière les modèles (ambiance « Matrix ») ; seulement visible à l'écran, coupée si animations réduites
   (function () {
