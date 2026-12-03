@@ -1665,3 +1665,11 @@ html.pil-dock-visible .nav-imp { display: none !important; }
 .moule-flottant img { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .45)) drop-shadow(0 0 30px rgba(24, 201, 135, .12)); animation: moule-flotte 6s ease-in-out infinite; }
 @keyframes moule-flotte { 0%, 100% { transform: translateY(0) rotate(-.4deg); } 50% { transform: translateY(-14px) rotate(.4deg); } }
 @media (prefers-reduced-motion: reduce) { .moule-flottant img { animation: none; } }
+
+/* Accueil : invitation discrète à faire défiler pour continuer l'animation du masque */
+.hm-defiler { position: absolute; left: 50%; bottom: 3%; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 6px; transform: translate(-50%, 6px);
+  font-family: 'Geist Mono', ui-monospace, monospace; font-size: .72rem; letter-spacing: .02em; color: var(--text-2); opacity: 0; pointer-events: none; transition: opacity .8s ease, transform .8s ease; }
+.hm-defiler.visible { opacity: .85; transform: translate(-50%, 0); }
+.hm-defiler i { width: 9px; height: 9px; border-right: 1.5px solid #5CF2B4; border-bottom: 1.5px solid #5CF2B4; transform: rotate(45deg); animation: hm-defiler 1.8s ease-in-out infinite; }
+@keyframes hm-defiler { 0%, 100% { transform: translateY(0) rotate(45deg); opacity: .5; } 50% { transform: translateY(5px) rotate(45deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hm-defiler { display: none; } }

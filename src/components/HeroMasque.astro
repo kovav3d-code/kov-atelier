@@ -90,6 +90,7 @@ const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${
     <div class="hm-piste" aria-hidden="true">
       <div class="hm-scene" data-dossier={DOSSIER} data-n={N} data-cadre={G.cadre.join(',')} data-m0={G.m0.join(',')} data-cadre-p={P.cadre.join(',')} data-m0-p={P.m0.join(',')}>
         <span class="hm-chargement" aria-hidden="true"><span>Chargement de l’animation</span></span>
+        <span class="hm-defiler" aria-hidden="true">Faites défiler<i></i></span>
         <canvas class="hm-matrice"></canvas>
         <div class="hm-zone">
           <span class="hm-brume">{[0, 1, 2, 3, 4, 5].map((i) => <span style={`--i:${i}`}></span>)}</span>
@@ -277,6 +278,14 @@ const img = (nom: string) => ({ petit: `${DOSSIER}petit/${nom}.webp`, grand: `${
     }
     function remesurer() { mesurer(); pluieTaille(); lireCible(); cur = cible; fenetre(); appliquer(true); }
     remesurer(); addEventListener('load', remesurer);
+    // Invitation à descendre : apparaît en douceur si le visiteur s'arrête pendant l'animation, disparaît dès qu'il fait défiler
+    var invite = sc.querySelector('.hm-defiler'), dernier = performance.now();
+    addEventListener('scroll', function () { dernier = performance.now(); if (invite) invite.classList.remove('visible'); }, { passive: true });
+    setInterval(function () {
+      if (!invite || document.hidden) return;
+      var r = sc.getBoundingClientRect(), vue = r.bottom > 0 && r.top < innerHeight;
+      invite.classList.toggle('visible', vue && cur < 0.93 && performance.now() - dernier > 1800);
+    }, 400);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(remesurer);
     if (window.ResizeObserver) new ResizeObserver(function () { remesurer(); }).observe(cale);
     // iPhone/iPad : la barre d'adresse change la hauteur sans changer la largeur ; on ne remesure que si la largeur change
