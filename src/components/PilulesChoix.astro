@@ -34,11 +34,11 @@ const PILULES = [
 <script is:inline>
   // Version allégée : les gélules restent en image fixe (pas de téléchargement de vidéo)
   if (document.documentElement.classList.contains('leger')) document.querySelectorAll('video[data-pilule-video], .pil-dock video').forEach(function (v) { v.removeAttribute('autoplay'); v.preload = 'none'; v.pause(); });
-  // Titre : alterne en boucle entre « Nos réalisations » et son équivalent russe « Наши работы »,
+  // Titre : alterne en boucle entre « Nos réalisations » et sa traduction dans d'autres langues (russe, anglais, japonais, allemand, grec, coréen, espagnol, chinois),
   // les lettres se brouillent en caractères verts avant de se fixer (façon Matrix). Fixe si animations réduites.
   (function () {
     var el = document.querySelector('.pil-h1-texte'); if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var TEXTES = [['Nos réalisations', ''], ['Наши работы', 'ru']], n = 0, GL = 'アイウカキクサシスタチツナニヌハヒフマミムヤユラリルワ0123456789ЖЗИЛФЦЧШЩЯ';
+    var TEXTES = [['Nos réalisations', ''], ['Наши работы', 'ru'], ['Our work', 'en'], ['私たちの作品', 'ja'], ['Unsere Arbeiten', 'de'], ['Τα έργα μας', 'el'], ['우리의 작품', 'ko'], ['Nuestros trabajos', 'es'], ['我们的作品', 'zh']], n = 0, GL = 'アイウカキクサシスタチツナニヌハヒフマミムヤユラリルワ0123456789ЖЗИЛФЦЧШЩЯ';
     function vers(k) {
       var cible = TEXTES[k][0], depart = el.textContent, L = Math.max(cible.length, depart.length), t0 = performance.now(), D = 420;
       (function pas(t) {
@@ -49,7 +49,7 @@ const PILULES = [
           out += fixe ? ch : (ch === ' ' ? ' ' : (p < 0.15 && depart[i] ? depart[i] : GL[(Math.random() * GL.length) | 0]));
         }
         el.textContent = out;
-        if (p > 0.45) el.classList.toggle('est-ru', TEXTES[k][1] === 'ru');   // l'écriture change à mi-brouillage
+        if (p > 0.45) el.classList.toggle('est-ru', TEXTES[k][1] !== ''); el.lang = TEXTES[k][1] || 'fr';   // l'écriture change à mi-brouillage
         if (p < 1) requestAnimationFrame(pas); else el.textContent = cible;
       })(t0);
     }
