@@ -53,7 +53,8 @@ const PILULES = [
         if (p < 1) requestAnimationFrame(pas); else el.textContent = cible;
       })(t0);
     }
-    setInterval(function () { if (document.hidden) return; n = (n + 1) % TEXTES.length; vers(n); }, 4200);
+    var j = 0;   // le français revient entre chaque langue
+    setInterval(function () { if (document.hidden) return; if (n === 0) { j = j % (TEXTES.length - 1) + 1; n = j; } else n = 0; vers(n); }, 3200);
   })();
   (function () {
     var dock = document.querySelector('.pil-dock'), haut = document.querySelector('.pil');
