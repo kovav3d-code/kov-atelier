@@ -1659,3 +1659,9 @@ html.pil-dock-visible .nav-imp { display: none !important; }
 .hm-chargement.fini { opacity: 0; }
 /* Version allégée : les vidéos attendent qu'on les touche */
 .leger .a-toucher { cursor: pointer; }
+
+/* Réalisations : le moule détouré flotte, sans cadre ni fond, avec un léger reflet émeraude dessous */
+.moule-flottant { position: relative; }
+.moule-flottant img { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .45)) drop-shadow(0 0 30px rgba(24, 201, 135, .12)); animation: moule-flotte 6s ease-in-out infinite; }
+@keyframes moule-flotte { 0%, 100% { transform: translateY(0) rotate(-.4deg); } 50% { transform: translateY(-14px) rotate(.4deg); } }
+@media (prefers-reduced-motion: reduce) { .moule-flottant img { animation: none; } }

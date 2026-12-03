@@ -25,6 +25,8 @@ import mouleFace from '../assets/realisations/moule-eclate-face.jpg';
 import mouleEmpreinte from '../assets/realisations/moule-empreinte-detail.jpg';
 import mouleRendu from '../assets/realisations/moule-rendu.jpg';
 // Moule aluminium (rendus 3D) : textes repris de la fiche validée (src/content/realisations/moule-deux-parties.md), sans nom de client ni de modèle de voiture.
+// Moule détouré (fond retiré sur Higgsfield, téléchargé et optimisé à la construction du site) : il flotte dans la page.
+const MOULE_DETOURE = 'https://d8j0ntlcm91z4.cloudfront.net/user_3LwXxOiw3C1vCvRzveuKGl2iQ7s/hf_20261203_000202_98497c67-47c0-4355-94e8-eb173db366a6.png';
 const MOULE = [
   { src: mouleTroisQuarts, alt: 'Vue éclatée en 3D du moule complet : plaques, colonnes de guidage et empreinte séparées les unes des autres' },
   { src: mouleFace, alt: 'Vue éclatée de face du moule, de la buse d’injection en haut jusqu’aux plaques d’éjection en bas' },
@@ -43,7 +45,7 @@ const MOULE = [
         <h2 id="t-modeles">Modèles 3D</h2>
         <p>La bibliothèque des modèles conçus à l’atelier : pièces techniques, sculptures et figurines, chacune présentée en rotation à 360°.</p>
       </div>
-      <Modeles3D filtres />
+      <Modeles3D />
       {SITE.cultsUrl && (
         <p class="real-suite">
           <a class="btn btn-ghost real-cta" href={SITE.cultsUrl} target="_blank" rel="noopener" data-cta="cults3d">Voir plus de modèles sur Cults3D<span aria-hidden="true">↗</span></a>
@@ -64,28 +66,12 @@ const MOULE = [
         </dl>
         <a class="btn btn-primary" href="/devis?prestation=modelisation" data-cta="moule">Demander un devis de conception</a>
       </div>
-      <figure class="moule-media">
-        <div class="moule-vue">
-          {MOULE.map((m, i) => <Image src={m.src} alt={m.alt} widths={[480, 800, 1100]} sizes="(max-width: 800px) 92vw, 560px" loading="lazy" data-moule={i} hidden={i !== 0} />)}
-        </div>
-        <div class="moule-vignettes" role="group" aria-label="Choisir une vue du moule">
-          {MOULE.map((m, i) => (
-            <button type="button" class="moule-vignette" data-moule-btn={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Vue ${i + 1} sur ${MOULE.length}`}>
-              <Image src={m.src} alt="" widths={[160]} sizes="80px" loading="lazy" />
-            </button>
-          ))}
-        </div>
-        <figcaption>Rendus 3D réalisés à l’atelier</figcaption>
+      <figure class="moule-media moule-flottant">
+        <Image src={MOULE_DETOURE} alt="Rendu 3D du moule aluminium en deux parties, la partie supérieure soulevée au-dessus de l’empreinte" widths={[480, 800, 1200]} sizes="(max-width: 800px) 92vw, 600px" loading="lazy" inferSize />
+        <figcaption>Rendu 3D réalisé à l’atelier</figcaption>
       </figure>
     </div>
   </section>
-  <script is:inline>
-    document.querySelectorAll('[data-moule-btn]').forEach((b, _, tous) => b.addEventListener('click', () => {
-      const i = b.dataset.mouleBtn;
-      tous.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      document.querySelectorAll('[data-moule]').forEach((img) => { img.hidden = img.dataset.moule !== i; });
-    }));
-  </script>
 
   <section class="section real-section" id="bustes" aria-labelledby="t-bustes">
     <div class="wrap bustes-grille bustes-grille--fragment">
