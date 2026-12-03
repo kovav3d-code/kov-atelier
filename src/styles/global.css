@@ -9,9 +9,9 @@
   --anthracite: #20252B;
   --metal: #89939C;
   --blanc: #F7F8F6;
-  /* accent des actions : kraft d'atelier (ancien bleu ; noms conservés) */
-  --bleu: #D9C3A0;
-  --bleu-fonce: #E6D3B3;      /* survol : kraft plus clair */
+  /* accent des actions : vert émeraude (le même que le maillage du masque) ; noms conservés */
+  --bleu: #4BDBA2;
+  --bleu-fonce: #7CEBC0;      /* survol : émeraude plus clair */
 
   --bleu-clair: #D9C3A0;      /* liens, prix, repères sur fond foncé (contraste 9:1) */
 
@@ -83,13 +83,13 @@ html { scrollbar-color: var(--line-strong) var(--graphite); }
 .btn:active { transform: translateY(1px) scale(.98); transition-duration: .08s; }
 .btn-primary { position: relative; isolation: isolate; overflow: hidden; color: #16191D; background-color: var(--bleu);
   background-image: repeating-linear-gradient(to top, transparent 0 3px, rgba(22, 25, 29, .075) 3px 4px);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 -1px 0 rgba(92, 77, 58, .35) inset, 0 8px 20px -12px rgba(0, 0, 0, .7); }
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 -1px 0 rgba(10, 80, 55, .35) inset, 0 8px 20px -12px rgba(0, 0, 0, .7); }
 /* Survol : une couche plus claire monte de bas en haut, par paliers, comme une pièce qui s'imprime */
 .btn-primary::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bleu-fonce);
   background-image: repeating-linear-gradient(to top, transparent 0 3px, rgba(22, 25, 29, .06) 3px 4px);
   clip-path: inset(100% 0 0 0); transition: clip-path .38s steps(6, end); }
 .btn-primary:hover::before, .btn-primary:focus-visible::before { clip-path: inset(0 0 0 0); }
-.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255, 255, 255, .4) inset, 0 -1px 0 rgba(92, 77, 58, .35) inset, 0 12px 26px -12px rgba(0, 0, 0, .8); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255, 255, 255, .4) inset, 0 -1px 0 rgba(10, 80, 55, .35) inset, 0 12px 26px -12px rgba(0, 0, 0, .8); }
 .btn-primary > span[aria-hidden="true"] { display: inline-block; transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
 .btn-primary:hover > span[aria-hidden="true"] { transform: translateX(4px); }
 .btn-primary:focus-visible { outline-color: var(--blanc); }
